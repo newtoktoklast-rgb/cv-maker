@@ -1,26 +1,74 @@
-import { MongoClient } from "mongodb";
+import { MongoClient, type Db } from "mongodb";
 
-if (!process.env.MONGODB_URI) {
+const uri = process.env.MONGODB_URI;
+
+if (!uri) {
   throw new Error("Please add your MongoDB URI to .env");
 }
 
-const uri = process.env.MONGODB_URI;
-const options = {};
+type GlobalWithMongo = typeof globalThis & {
+  _mongoClient?: MongoClient;
+};
 
-let client: MongoClient;
+const globalWithMongo = globalThis as GlobalWithMongo;
 
-if (process.env.NODE_ENV === "development") {
-  // In development, use a global variable so the client is not recreated on every HMR
-  const globalWithMongo = global as typeof globalThis & {
-    _mongoClient?: MongoClient;
-  };
+// One client per process. The driver manages its own connection pool, so the
+// client must be created once and reused across requests. Caching it on
+// `globalThis` also keeps it alive across dev-mode hot reloads.
+const client =
+  globalWithMongo._mongoClient ??
+  (globalWithMongo._mongoClient = new MongoClient(uri, {
+    // Fail fast instead of hanging a serverless invocation for 30s.
+    serverSelectionTimeoutMS: 5_000,
+  }));
 
-  if (!globalWithMongo._mongoClient) {
-    globalWithMongo._mongoClient = new MongoClient(uri, options);
-  }
-  client = globalWithMongo._mongoClient;
-} else {
-  client = new MongoClient(uri, options);
+const RETRY_DELAY_MS = 3_000;
+
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+
+function scheduleReconnect() {
+  if (retryTimer) return;
+
+  retryTimer = setTimeout(() => {
+    retryTimer = undefined;
+    void ensureConnected().catch(() => {});
+  }, RETRY_DELAY_MS);
+
+  // Don't keep a serverless invocation alive just for the retry.
+  retryTimer.unref?.();
 }
+
+/**
+ * Resolves once the shared client has an open topology.
+ *
+ * `client.connect()` is a no-op while the client is connected. If an earlier
+ * connection attempt failed, the driver closes that topology but keeps it on
+ * the client, which makes every later operation throw
+ * `MongoTopologyClosedError: Topology is closed`. Calling `connect()` again
+ * builds a fresh topology on the same client, so existing Db/Collection
+ * references (including better-auth's adapter) recover automatically.
+ */
+export async function ensureConnected(): Promise<void> {
+  try {
+    await client.connect();
+  } catch (error) {
+    console.error("[db] MongoDB connection failed, retrying shortly", error);
+    scheduleReconnect();
+    throw error;
+  }
+}
+
+/**
+ * Returns a database handle whose client is connected. Prefer this over using
+ * the raw client directly in request paths.
+ */
+export async function getDb(): Promise<Db> {
+  await ensureConnected();
+  return client.db();
+}
+
+// Kick off the connection when the server boots. Failures are retried in the
+// background and must never crash the process (or the build).
+void ensureConnected().catch(() => {});
 
 export default client;

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { ObjectId } from "mongodb";
 import { auth } from "@/lib/auth";
 import { validateMcpKey } from "@/lib/mcp-core";
@@ -47,7 +47,7 @@ export async function GET(
       );
     }
 
-    const db = client.db();
+    const db = await getDb();
     const fileDoc = await db.collection("document_files").findOne({
       _id: new ObjectId(id),
     });

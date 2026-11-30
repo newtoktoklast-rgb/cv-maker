@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect, notFound } from "next/navigation";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { ObjectId } from "mongodb";
 import CVBuilder from "@/components/CVBuilder";
 
@@ -18,7 +18,7 @@ export default async function EditCVPage({ params }: { params: Promise<{ id: str
     notFound();
   }
 
-  const db = client.db();
+  const db = await getDb();
   const cv = await db.collection("cvs").findOne({ _id: objectId, userId: session.user.id });
   if (!cv) notFound();
 

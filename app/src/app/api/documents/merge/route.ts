@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { ObjectId } from "mongodb";
 import { PDFDocument, rgb, StandardFonts, degrees } from "pdf-lib";
 
@@ -1287,7 +1287,7 @@ export async function POST(req: NextRequest) {
     const proto = req.headers.get("x-forwarded-proto") || "http";
     const origin = host ? `${proto}://${host}` : req.nextUrl?.origin || "http://127.0.0.1:3000";
 
-    const db = client.db();
+    const db = await getDb();
     const mergedPdf = await PDFDocument.create();
 
     const processSingleDocument = async (doc: any) => {

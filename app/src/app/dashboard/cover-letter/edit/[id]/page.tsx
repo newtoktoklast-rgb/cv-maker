@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect, notFound } from "next/navigation";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { ObjectId } from "mongodb";
 import CoverLetterBuilder from "@/components/cover-letter/CoverLetterBuilder";
 import { CVData, CoverLetterData } from "@/lib/types";
@@ -19,7 +19,7 @@ export default async function EditCoverLetterPage({ params }: { params: Promise<
     notFound();
   }
 
-  const db = client.db();
+  const db = await getDb();
   const letterDoc = await db.collection("cover_letters").findOne({ _id: objectId, userId: session.user.id });
   if (!letterDoc) notFound();
 

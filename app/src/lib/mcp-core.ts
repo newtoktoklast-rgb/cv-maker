@@ -1,5 +1,5 @@
-import client from "@/lib/db";
-import { ObjectId } from "mongodb";
+import { getDb } from "@/lib/db";
+import { ObjectId, type Db } from "mongodb";
 import crypto from "crypto";
 import zlib from "zlib";
 
@@ -61,7 +61,7 @@ export async function validateMcpKey(key: string | null): Promise<string | null>
   }
 
   const cleanKey = key.trim();
-  const db = client.db();
+  const db = await getDb();
 
   // 1. Check user-generated keys in MongoDB
   const keyRecord = await db.collection("user_api_keys").findOne({ key: cleanKey });
@@ -91,7 +91,7 @@ export async function validateMcpKey(key: string | null): Promise<string | null>
   return null;
 }
 
-async function getOrCreateActiveCv(db: ReturnType<typeof client.db>, userId: string) {
+async function getOrCreateActiveCv(db: Db, userId: string) {
   let activeCv = await db.collection("cvs").findOne({ userId }, { sort: { updatedAt: -1 } });
   if (!activeCv) {
     const now = new Date().toISOString();
@@ -356,7 +356,7 @@ export const MCP_TOOLS = [
 ];
 
 export async function executeMcpTool(name: string, args: Record<string, any> = {}, userId: string) {
-  const db = client.db();
+  const db = await getDb();
   const now = new Date().toISOString();
 
   switch (name) {

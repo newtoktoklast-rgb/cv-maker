@@ -1,14 +1,14 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import DashboardClient from "../dashboard-client";
 
 export default async function DocumentsPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/sign-in");
 
-  const db = client.db();
+  const db = await getDb();
   const [cvDocs, letterDocs, userDocuments] = await Promise.all([
     db.collection("cvs").find({ userId: session.user.id }).sort({ updatedAt: -1 }).toArray(),
     db.collection("cover_letters").find({ userId: session.user.id }).sort({ updatedAt: -1 }).toArray(),

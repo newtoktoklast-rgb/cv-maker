@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { ObjectId } from "mongodb";
 import { deleteFromCloudinary } from "@/lib/cloudinary";
 
@@ -22,7 +22,7 @@ export async function DELETE(
     return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
   }
 
-  const db = client.db();
+  const db = await getDb();
   const doc = await db.collection("documents").findOne({
     _id: new ObjectId(id),
     userId: user.id,
@@ -63,7 +63,7 @@ export async function PATCH(
   const body = await req.json();
   const rotation = typeof body.rotation === "number" ? body.rotation : 0;
 
-  const db = client.db();
+  const db = await getDb();
   const result = await db.collection("documents").updateOne(
     { _id: new ObjectId(id), userId: user.id },
     { $set: { rotation, updatedAt: new Date().toISOString() } }

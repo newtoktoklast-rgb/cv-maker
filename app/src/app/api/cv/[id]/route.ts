@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { ObjectId } from "mongodb";
 
 async function getUser() {
@@ -22,7 +22,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
   }
 
-  const db = client.db();
+  const db = await getDb();
   const cv = await db.collection("cvs").findOne({ _id: objectId, userId: user.id });
 
   if (!cv) return NextResponse.json({ error: "Not found" }, { status: 404 });
@@ -44,7 +44,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
   }
 
-  const db = client.db();
+  const db = await getDb();
   const result = await db.collection("cvs").updateOne(
     { _id: objectId, userId: user.id },
     {
@@ -83,7 +83,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
   }
 
-  const db = client.db();
+  const db = await getDb();
   const result = await db.collection("cvs").deleteOne({ _id: objectId, userId: user.id });
 
   if (result.deletedCount === 0) {

@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { uploadFileToCloudinary } from "@/lib/cloudinary";
 
 async function getUser() {
@@ -13,7 +13,7 @@ export async function GET() {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const db = client.db();
+  const db = await getDb();
   const docs = await db
     .collection("documents")
     .find({ userId: user.id })
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
     const mimeType = file.type || "application/octet-stream";
     const fileType = mimeType.startsWith("image/") ? "image" : "pdf";
 
-    const db = client.db();
+    const db = await getDb();
 
     // 1. Try Cloudinary Upload
     let fileUrl = "";

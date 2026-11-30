@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import crypto from "crypto";
 import { ObjectId } from "mongodb";
 import { executeMcpTool, validateMcpKey } from "@/lib/mcp-core";
@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const db = client.db();
+    const db = await getDb();
     let targetUserId: string | null = null;
 
     // 1. Check user-generated API keys in MongoDB first

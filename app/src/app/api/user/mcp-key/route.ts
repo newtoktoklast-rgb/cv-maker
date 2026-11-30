@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import crypto from "crypto";
 
 async function getUser() {
@@ -16,7 +16,7 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const db = client.db();
+  const db = await getDb();
   const keyRecord = await db.collection("user_api_keys").findOne({ userId: user.id });
 
   if (!keyRecord) {
@@ -41,7 +41,7 @@ export async function POST() {
   const newKey = `cvm_live_${crypto.randomBytes(24).toString("hex")}`;
   const now = new Date().toISOString();
 
-  const db = client.db();
+  const db = await getDb();
   await db.collection("user_api_keys").updateOne(
     { userId: user.id },
     {
@@ -70,7 +70,7 @@ export async function DELETE() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const db = client.db();
+  const db = await getDb();
   await db.collection("user_api_keys").deleteOne({ userId: user.id });
 
   return NextResponse.json({ success: true, message: "API key revoked successfully." });

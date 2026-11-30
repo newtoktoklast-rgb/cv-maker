@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import client from "@/lib/db";
+import { getDb } from "@/lib/db";
 import CoverLetterBuilder from "@/components/cover-letter/CoverLetterBuilder";
 import { CVData } from "@/lib/types";
 
@@ -15,7 +15,7 @@ export default async function CreateCoverLetterPage({
 
   const { cvId } = await searchParams;
 
-  const db = client.db();
+  const db = await getDb();
   const cvDocs = await db
     .collection("cvs")
     .find({ userId: session.user.id })
