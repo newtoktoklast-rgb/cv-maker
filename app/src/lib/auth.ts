@@ -69,7 +69,7 @@ export const auth = betterAuth({
           });
         } catch (err) {
           console.error("Failed to send verification email:", err);
-          console.log(`[email-otp] ${type} code for ${email}: ${otp}`);
+          throw new Error("Failed to send verification email");
         }
       },
     }),

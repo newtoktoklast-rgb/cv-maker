@@ -1,10 +1,30 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Newsreader, Outfit } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
+  display: "swap",
+  style: ["normal", "italic"],
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cvmaker.pro.et"),
   title: {
-    default: "CV Studio — Build Professional Resumes",
+    default: "CV Studio – Build Professional Resumes",
     template: "%s | CV Studio",
   },
   description:
@@ -41,24 +61,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://cvmaker.pro.et",
     siteName: "CV Studio",
-    title: "CV Studio — Build Professional Resumes",
+    title: "CV Studio – Build Professional Resumes",
     description:
       "Create polished, ATS-optimised CVs in minutes. Choose from beautiful templates, fill in your details, and export a print-perfect PDF.",
-    images: [
-      {
-        url: "/cvmaker_white_line_logo.svg",
-        width: 512,
-        height: 512,
-        alt: "CV Studio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CV Studio — Build Professional Resumes",
+    title: "CV Studio – Build Professional Resumes",
     description:
       "Create polished, ATS-optimised CVs in minutes. Choose from beautiful templates, fill in your details, and export a print-perfect PDF.",
-    images: ["/cvmaker_white_line_logo.svg"],
   },
   alternates: {
     canonical: "https://cvmaker.pro.et",
@@ -77,15 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} ${outfit.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -1,9 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { validateMcpKey, handleMcpRpcMessage } from "@/lib/mcp-core";
+import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = rateLimit({ key: `mcp:${ip}`, limit: 60, windowMs: 60 * 1000 });
+  if (!rl.ok) return rateLimitResponse(rl.resetAt) as unknown as NextResponse;
+
   const { searchParams } = new URL(req.url);
   const key =
     req.headers.get("x-api-key") ||

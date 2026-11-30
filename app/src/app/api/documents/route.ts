@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { uploadFileToCloudinary } from "@/lib/cloudinary";
+import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
 
@@ -51,6 +52,10 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = rateLimit({ key: `docs-upload:${ip}`, limit: 20, windowMs: 10 * 60 * 1000 });
+  if (!rl.ok) return rateLimitResponse(rl.resetAt) as unknown as NextResponse;
+
   const user = await getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -76,7 +81,16 @@ export async function POST(req: NextRequest) {
     }
 
     const mimeType = file.type || "application/octet-stream";
-    const fileType = mimeType.startsWith("image/") ? "image" : "pdf";
+    const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+    const isPdf = mimeType === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+    const isImage = allowedImageTypes.has(mimeType);
+    if (!isPdf && !isImage) {
+      return NextResponse.json(
+        { error: "Unsupported file type. Upload a PDF or image (JPEG, PNG, WebP, GIF)." },
+        { status: 400 }
+      );
+    }
+    const fileType = isImage ? "image" : "pdf";
 
     const db = await getDb();
 
@@ -127,6 +141,6 @@ export async function POST(req: NextRequest) {
     );
   } catch (error: any) {
     console.error("Failed to upload document:", error);
-    return NextResponse.json({ error: error.message || "Upload failed" }, { status: 500 });
+    return NextResponse.json({ error: "Upload failed" }, { status: 500 });
   }
 }

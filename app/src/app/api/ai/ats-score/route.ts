@@ -2,8 +2,13 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { analyzeAtsAI } from "@/lib/ats";
+import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = rateLimit({ key: `ai-ats:${ip}`, limit: 15, windowMs: 10 * 60 * 1000 });
+  if (!rl.ok) return rateLimitResponse(rl.resetAt) as unknown as NextResponse;
+
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -25,7 +30,7 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error("Gemini ATS Error:", err);
     return NextResponse.json(
-      { error: err.message || "Failed to analyze CV against job description." },
+      { error: "Failed to analyze CV against job description." },
       { status: 500 }
     );
   }

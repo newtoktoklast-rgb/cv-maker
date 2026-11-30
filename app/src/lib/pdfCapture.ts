@@ -1,15 +1,16 @@
-import html2canvas from "html2canvas";
-import { jsPDF } from "jspdf";
-
 export async function captureHtmlToPdfBase64(element: HTMLElement): Promise<string | null> {
   try {
+    const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+      import("html2canvas"),
+      import("jspdf"),
+    ]);
+
     const canvas = await html2canvas(element, {
       scale: 2.5,
       useCORS: true,
       logging: false,
       backgroundColor: null,
     });
-
 
     const imgData = canvas.toDataURL("image/jpeg", 0.95);
     const pdf = new jsPDF("p", "mm", "a4");

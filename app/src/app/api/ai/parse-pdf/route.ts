@@ -2,8 +2,13 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { parseResumePdfAI } from "@/lib/gemini";
+import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = rateLimit({ key: `ai-parse:${ip}`, limit: 10, windowMs: 10 * 60 * 1000 });
+  if (!rl.ok) return rateLimitResponse(rl.resetAt) as unknown as NextResponse;
+
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session?.user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -40,7 +45,7 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error("Gemini PDF Parsing Error:", err);
     return NextResponse.json(
-      { error: err.message || "Failed to parse PDF resume with Gemini API." },
+      { error: "Failed to parse PDF resume with Gemini API." },
       { status: 500 }
     );
   }

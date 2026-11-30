@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { ObjectId } from "mongodb";
 import { PDFDocument, rgb, StandardFonts, degrees } from "pdf-lib";
+import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
 import { CVData, CoverLetterData } from "@/lib/types";
 
@@ -1269,6 +1270,10 @@ async function fetchFileBuffer(url: string, db: any, origin?: string): Promise<B
 
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = rateLimit({ key: `merge:${ip}`, limit: 10, windowMs: 10 * 60 * 1000 });
+  if (!rl.ok) return rateLimitResponse(rl.resetAt) as unknown as NextResponse;
+
   const user = await getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -1468,6 +1473,6 @@ export async function POST(req: NextRequest) {
 
   } catch (error: any) {
     console.error("PDF Merge failed:", error);
-    return NextResponse.json({ error: error.message || "Failed to merge PDF documents" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to merge PDF documents" }, { status: 500 });
   }
 }

@@ -3,6 +3,7 @@ import { getDb } from "@/lib/db";
 import crypto from "crypto";
 import { ObjectId } from "mongodb";
 import { executeMcpTool, validateMcpKey } from "@/lib/mcp-core";
+import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
 /**
  * Extracts client key from x-api-key or Authorization Bearer header.
@@ -28,6 +29,10 @@ function isMasterEnvKey(clientKey: string): boolean {
 }
 
 export async function GET(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = rateLimit({ key: `mcp-person:${ip}`, limit: 60, windowMs: 60 * 1000 });
+  if (!rl.ok) return rateLimitResponse(rl.resetAt) as unknown as NextResponse;
+
   const clientKey = extractClientKey(req);
 
   if (!clientKey) {
@@ -197,6 +202,10 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rl = rateLimit({ key: `mcp-person-post:${ip}`, limit: 30, windowMs: 60 * 1000 });
+  if (!rl.ok) return rateLimitResponse(rl.resetAt) as unknown as NextResponse;
+
   const clientKey = extractClientKey(req);
   const userId = await validateMcpKey(clientKey);
 
@@ -218,9 +227,10 @@ export async function POST(req: NextRequest) {
 
     const result = await executeMcpTool(toolName, toolArgs, userId);
     return NextResponse.json({ success: true, result });
-  } catch (err: any) {
+  } catch (err) {
+    console.error("MCP tool execution failed:", err);
     return NextResponse.json(
-      { error: "ToolExecutionError", message: err.message || "Failed to execute tool." },
+      { error: "ToolExecutionError", message: "Failed to execute tool." },
       { status: 500 }
     );
   }

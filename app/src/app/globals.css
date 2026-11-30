@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap');
-
 :root {
   --bg-primary: #030303;
   --bg-secondary: #0a0a0a;
@@ -65,7 +63,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
@@ -774,7 +772,7 @@ input, select, textarea {
 }
 
 .landing-content h1 .editorial-serif {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-newsreader), Georgia, serif;
   font-style: italic;
   font-weight: 400;
   color: var(--text-primary);
@@ -1711,7 +1709,7 @@ input, select, textarea {
   height: 100%;
   width: 100%;
   background: #ffffff;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
 }
 
 .cv-modern-sidebar {
@@ -1922,7 +1920,7 @@ input, select, textarea {
   height: 100%;
   background: #faf8f5;
   padding: 18px 20px;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-newsreader), Georgia, serif;
   color: #1c1917;
   overflow: hidden;
 }
@@ -1957,7 +1955,7 @@ input, select, textarea {
   margin-top: 4px;
   font-size: 4.5px;
   color: #57534e;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
 }
 
 .cv-classic-contact span:not(:last-child)::after {
@@ -2017,7 +2015,7 @@ input, select, textarea {
   font-size: 4.5px;
   color: #78716c;
   white-space: nowrap;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
 }
 
 .cv-classic-entry-desc {
@@ -2038,7 +2036,7 @@ input, select, textarea {
   border: 0.5px solid #d6d3d1;
   border-radius: 2px;
   color: #44403c;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
 }
 
 .cv-classic-languages {
@@ -2072,7 +2070,7 @@ input, select, textarea {
   height: 100%;
   background: #ffffff;
   overflow: hidden;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
 }
 
 .cv-exec-header {
@@ -2235,7 +2233,7 @@ input, select, textarea {
   width: 100%;
   height: 100%;
   background: #ffffff;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2374,7 +2372,7 @@ input, select, textarea {
   height: 100%;
   background: #faf8f5;
   padding: 16px 20px;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-newsreader), Georgia, serif;
   color: #1c1917;
   display: flex;
   flex-direction: column;
@@ -2405,7 +2403,7 @@ input, select, textarea {
   margin-top: 4px;
   font-size: 4.6px;
   color: #57534e;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
 }
 .cl-classic-contact-item:not(:last-child)::after {
   content: '·';
@@ -2484,7 +2482,7 @@ input, select, textarea {
   width: 100%;
   height: 100%;
   background: #ffffff;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -2559,7 +2557,7 @@ input, select, textarea {
   min-height: 100%;
   background: #ffffff;
   padding: 2.2rem 2.5rem;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
   color: #090a10;
 }
 .cv-min-header {
@@ -2682,7 +2680,7 @@ input, select, textarea {
   width: 100%;
   min-height: 100%;
   background: #ffffff;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
   color: #1e293b;
 }
 .cv-cr-header {
@@ -2865,7 +2863,7 @@ input, select, textarea {
   min-height: 100%;
   background: #ffffff;
   padding: 2rem 2.2rem;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-outfit), sans-serif;
   color: #0f172a;
 }
 .cv-tech-header {
