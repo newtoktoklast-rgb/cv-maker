@@ -3,11 +3,8 @@
 import { signOut } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useState, Suspense } from "react";
+import { useState } from "react";
 import { dummyCVData, UserDocument } from "@/lib/types";
-import DocumentVault from "@/components/documents/DocumentVault";
-import DocumentMergerSection from "@/components/documents/DocumentMergerSection";
-import McpKeyManager from "@/components/mcp/McpKeyManager";
 
 interface CVSummary {
   _id: string;
@@ -38,7 +35,7 @@ const templateLabels: Record<string, string> = {
   executive: "Executive Minimalist",
 };
 
-type Tab = "resumes" | "letters" | "documents" | "merge" | "mcp";
+type Tab = "resumes" | "letters";
 
 export default function DashboardClient({ user, cvs, coverLetters = [], documents = [] }: Props) {
   const router = useRouter();
@@ -94,9 +91,6 @@ export default function DashboardClient({ user, cvs, coverLetters = [], document
   const tabs: { id: Tab; label: string; count?: number }[] = [
     { id: "resumes", label: "Resumes", count: cvs.length },
     { id: "letters", label: "Cover Letters", count: coverLetters.length },
-    { id: "documents", label: "Documents", count: documents.length },
-    { id: "merge", label: "Merge PDF" },
-    { id: "mcp", label: "AI Agent & MCP" },
   ];
 
   return (
@@ -303,19 +297,7 @@ export default function DashboardClient({ user, cvs, coverLetters = [], document
           </>
         )}
 
-        {activeTab === "documents" && (
-          <DocumentVault initialDocuments={documents} onOpenMerger={() => setActiveTab("merge")} />
-        )}
 
-        {activeTab === "merge" && (
-          <Suspense fallback={<div style={{ display: "flex", justifyContent: "center", padding: "3rem" }}><span className="spinner" /></div>}>
-            <DocumentMergerSection cvs={cvs} coverLetters={coverLetters} documents={documents} />
-          </Suspense>
-        )}
-
-        {activeTab === "mcp" && (
-          <McpKeyManager />
-        )}
       </main>
     </div>
   );
