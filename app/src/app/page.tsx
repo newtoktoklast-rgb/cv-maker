@@ -225,6 +225,17 @@ export default async function HomePage() {
           <p style={{ marginTop: "0.75rem", fontSize: "1rem", color: "rgba(255,255,255,0.6)", maxWidth: 720 }}>
             Store your documents here, merge specific PDFs, and access everything anywhere. Connect your AI assistant via MCP so it can read your profile, CVs, and files to help you better.
           </p>
+          <style>{`
+            @keyframes mcp-draw {
+              0% { stroke-dashoffset: 200; opacity: 0.3; }
+              100% { stroke-dashoffset: 0; opacity: 1; }
+            }
+            .mcp-illustration path, .mcp-illustration circle, .mcp-illustration line, .mcp-illustration polyline {
+              stroke-dasharray: 200;
+              stroke-dashoffset: 200;
+              animation: mcp-draw 2s ease forwards;
+            }
+          `}</style>
           <div style={{ marginTop: "2rem", display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
             {[
               { title: "Store documents", desc: "Keep certificates, IDs, and references in one secure vault.", icon: "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" },
@@ -234,7 +245,7 @@ export default async function HomePage() {
             ].map((f) => (
               <div key={f.title} style={{ borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", padding: "1.25rem" }}>
                 <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(99,102,241,0.12)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "0.75rem" }}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="1.8" style={{ width: 20, height: 20 }}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="1.8" style={{ width: 20, height: 20 }} className="mcp-illustration">
                     <path d={f.icon} />
                   </svg>
                 </div>
