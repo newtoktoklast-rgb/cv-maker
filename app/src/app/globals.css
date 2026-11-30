@@ -275,7 +275,7 @@ input, select, textarea {
 .form-input:focus {
   background: var(--bg-input-focus);
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.12);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
 }
 
 .form-textarea {
