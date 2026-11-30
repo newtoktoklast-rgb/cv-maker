@@ -199,6 +199,7 @@ export default async function HomePage() {
               { title: "Multiple templates", desc: "Modern, classic, executive, and more — switch in one click." },
               { title: "ATS scoring", desc: "Paste a job description and see how well your CV matches." },
               { title: "One-click PDF", desc: "Export a clean, print-ready PDF in seconds." },
+              { title: "AI Agent & MCP", desc: "Connect AI assistants via MCP to manage your CVs programmatically." },
             ].map((f) => (
               <div
                 key={f.title}
