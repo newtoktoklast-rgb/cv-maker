@@ -227,12 +227,17 @@ export default async function HomePage() {
           </p>
           <div style={{ marginTop: "2rem", display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
             {[
-              { title: "Store documents", desc: "Keep certificates, IDs, and references in one secure vault." },
-              { title: "Merge PDFs", desc: "Combine selected documents into a single PDF." },
-              { title: "Access anywhere", desc: "Reach your files from any device, anytime." },
-              { title: "AI via MCP", desc: "Let your AI assistant read your data with permission." },
+              { title: "Store documents", desc: "Keep certificates, IDs, and references in one secure vault.", icon: "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" },
+              { title: "Merge PDFs", desc: "Combine selected documents into a single PDF.", icon: "M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM9 13h6M9 17h6" },
+              { title: "Access anywhere", desc: "Reach your files from any device, anytime.", icon: "M12 2a10 10 0 100 20 10 10 0 000-20zm0 0c2.5 3 4 6.5 4 10s-1.5 7-4 10m0-20c-2.5 3-4 6.5-4 10s1.5 7 4 10M2 12h20" },
+              { title: "AI via MCP", desc: "Let your AI assistant read your data with permission.", icon: "M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4zm-6 18v-2a6 6 0 0112 0v2" },
             ].map((f) => (
               <div key={f.title} style={{ borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", padding: "1.25rem" }}>
+                <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(99,102,241,0.12)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "0.75rem" }}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="1.8" style={{ width: 20, height: 20 }}>
+                    <path d={f.icon} />
+                  </svg>
+                </div>
                 <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 600, color: "#fff" }}>{f.title}</h3>
                 <p style={{ marginTop: "0.5rem", fontSize: "0.85rem", lineHeight: 1.6, color: "rgba(255,255,255,0.6)", margin: 0 }}>{f.desc}</p>
               </div>
