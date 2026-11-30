@@ -430,7 +430,7 @@ input, select, textarea {
   justify-content: space-between;
   padding: 0.75rem 1.75rem;
   border-bottom: 1px solid var(--border-default);
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(3, 3, 3, 0.8);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   position: sticky;
@@ -449,7 +449,7 @@ input, select, textarea {
   width: 30px;
   height: 30px;
   border-radius: var(--radius-sm);
-  background: #18181b;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
