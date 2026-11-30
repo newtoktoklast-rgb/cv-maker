@@ -93,12 +93,6 @@ export default async function DocumentsPage() {
         </div>
       </nav>
       <main className="dashboard-content">
-        <div className="dashboard-header">
-          <div>
-            <h1>Documents</h1>
-            <p>Manage your files.</p>
-          </div>
-        </div>
         <DocumentVault initialDocuments={mappedDocuments} />
       </main>
     </div>
