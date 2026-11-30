@@ -12,6 +12,10 @@ export default function SignInPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
+  const handleGoogle = async () => {
+    await signIn.social({ provider: "google", callbackURL: "/dashboard" });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -43,6 +47,10 @@ export default function SignInPage() {
         </div>
         <span className="auth-logo-text">CV Studio</span>
       </div>
+
+      <button className="btn-primary" onClick={handleGoogle} type="button" style={{ width: "100%", marginBottom: "1rem" }}>
+        Continue with Google
+      </button>
 
       <h2 className="auth-title">Welcome back</h2>
       <p className="auth-subtitle">Sign in to access your resumes</p>

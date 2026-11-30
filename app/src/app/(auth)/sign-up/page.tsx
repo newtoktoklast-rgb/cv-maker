@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { signUp } from "@/lib/auth-client";
+import { signIn, signUp } from "@/lib/auth-client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -12,6 +12,10 @@ export default function SignUpPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  const handleGoogle = async () => {
+    await signIn.social({ provider: "google", callbackURL: "/dashboard" });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,6 +49,10 @@ export default function SignUpPage() {
         </div>
         <span className="auth-logo-text">CV Studio</span>
       </div>
+
+      <button className="btn-primary" onClick={handleGoogle} type="button" style={{ width: "100%", marginBottom: "1rem" }}>
+        Continue with Google
+      </button>
 
       <h2 className="auth-title">Create your account</h2>
       <p className="auth-subtitle">Craft professional resumes in minutes</p>
