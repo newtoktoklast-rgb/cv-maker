@@ -195,7 +195,7 @@ export default async function HomePage() {
           </h2>
           <div style={{ marginTop: "2rem", display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
             {[
-              { title: "Live A4 preview", desc: "See every change instantly on a print-perfect page." },
+
               { title: "Multiple templates", desc: "Modern, classic, executive, and more — switch in one click." },
               { title: "ATS scoring", desc: "Paste a job description and see how well your CV matches." },
               { title: "One-click PDF", desc: "Export a clean, print-ready PDF in seconds." },
