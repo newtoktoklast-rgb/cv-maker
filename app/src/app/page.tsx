@@ -243,22 +243,7 @@ export default async function HomePage() {
             .mcp-merged { animation: mcp-appear 2.4s ease-in-out infinite; animation-delay: 1.2s; transform-box: fill-box; transform-origin: center; }
             .mcp-anim { animation: mcp-float 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
           `}</style>
-          <div style={{ marginTop: "2rem", maxWidth: 760, margin: "2rem auto 0", borderRadius: 20, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", padding: "1.25rem", overflow: "hidden" }}>
-            <img src="/mcp-flow.svg" alt="MCP flow illustration" style={{ width: "100%", height: "auto", maxHeight: 180, objectFit: "contain" }} />
-            <div style={{ marginTop: "1.5rem", display: "grid", gap: "0.75rem", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", textAlign: "center" }}>
-              {[
-                { title: "Store", desc: "Save documents" },
-                { title: "Merge", desc: "Combine PDFs" },
-                { title: "Access", desc: "Anywhere" },
-                { title: "AI", desc: "Knows you" },
-              ].map((f) => (
-                <div key={f.title}>
-                  <p style={{ margin: 0, fontWeight: 600, color: "#fff" }}>{f.title}</p>
-                  <p style={{ margin: "0.25rem 0 0", fontSize: "0.8rem", color: "rgba(255,255,255,0.5)" }}>{f.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+
         </section>
 
         <section style={{ width: "100%", maxWidth: 1280, margin: "6rem auto 0", textAlign: "center" }}>
