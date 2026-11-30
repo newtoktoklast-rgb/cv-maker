@@ -38,6 +38,8 @@ const BUILTIN_CATEGORIES: { id: DocCategory; label: string; icon: React.FC<{ siz
 export default function DocumentVault({ initialDocuments, onOpenMerger }: Props) {
   const [documents, setDocuments] = useState<UserDocument[]>(initialDocuments);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const [page, setPage] = useState(1);
+  const pageSize = 9;
   const [isUploading, setIsUploading] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [showAddCatModal, setShowAddCatModal] = useState(false);
@@ -75,6 +77,10 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
     if (selectedCategory === "University Certificate") return doc.category === "University Certificate";
     return doc.category === "Custom" && doc.customCategory === selectedCategory;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredDocs.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const paginatedDocs = filteredDocs.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
 
   const handleCreateNewCatSubmit = (e: React.FormEvent) => {
@@ -256,7 +262,7 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
       >
         <select
           value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
+          onChange={(e) => { setSelectedCategory(e.target.value); setPage(1); }}
           className="form-input"
           style={{ width: "auto", minWidth: 200 }}
         >
@@ -346,15 +352,15 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
             gap: "1.25rem",
           }}
         >
-          {filteredDocs.map((doc, index) => {
+          {paginatedDocs.map((doc, index) => {
             const isImage = doc.fileType === "image";
             const categoryBadge = doc.category === "Custom" ? doc.customCategory || "Custom" : doc.category;
 const catLabel = categoryBadge;
 const prevCatLabel =
   index > 0
-    ? filteredDocs[index - 1].category === "Custom"
-      ? filteredDocs[index - 1].customCategory || "Custom"
-      : filteredDocs[index - 1].category
+    ? paginatedDocs[index - 1].category === "Custom"
+      ? paginatedDocs[index - 1].customCategory || "Custom"
+      : paginatedDocs[index - 1].category
     : null;
 const showGroupHeading = selectedCategory === "ALL" && catLabel !== prevCatLabel;
 
@@ -518,6 +524,15 @@ const showGroupHeading = selectedCategory === "ALL" && catLabel !== prevCatLabel
             );
           })}
         </div>
+        {totalPages > 1 && (
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "0.5rem", marginTop: "1.5rem", flexWrap: "wrap" }}>
+            <button className="btn-secondary" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} style={{ width: "auto", padding: "0.4rem 0.8rem", fontSize: "0.8rem" }}>Prev</button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+              <button key={n} className={n === currentPage ? "btn-primary" : "btn-secondary"} onClick={() => setPage(n)} style={{ width: "auto", padding: "0.4rem 0.75rem", fontSize: "0.8rem" }}>{n}</button>
+            ))}
+            <button className="btn-secondary" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} style={{ width: "auto", padding: "0.4rem 0.8rem", fontSize: "0.8rem" }}>Next</button>
+          </div>
+        )}
       )}
 
       {/* Add Custom Category Name Modal (Triggered by + Sign) */}
