@@ -115,7 +115,11 @@ input, select, textarea {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: var(--bg-secondary);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,0.08) 0%, transparent 22%),
+    radial-gradient(circle at 20% 28%, rgba(99,102,241,0.22) 0%, transparent 30%),
+    radial-gradient(circle at 80% 72%, rgba(244,63,94,0.18) 0%, transparent 28%),
+    #030303;
   pointer-events: none;
 }
 
@@ -422,6 +426,11 @@ input, select, textarea {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,0.06) 0%, transparent 24%),
+    radial-gradient(circle at 20% 28%, rgba(99,102,241,0.18) 0%, transparent 32%),
+    radial-gradient(circle at 80% 72%, rgba(244,63,94,0.14) 0%, transparent 30%),
+    #030303;
 }
 
 .dashboard-nav {
