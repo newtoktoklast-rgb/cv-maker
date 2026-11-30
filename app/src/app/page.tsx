@@ -136,6 +136,10 @@ export default async function HomePage() {
             </div>
           </div>
 
+          <style>{`
+            .landing-cv-preview .cv-preview-scroll { max-height: none !important; overflow: visible !important; padding: 0 !important; background: transparent !important; }
+            .landing-cv-preview .cv-preview-wrapper { box-shadow: none; }
+          `}</style>
           <div
             style={{
               position: "relative",
@@ -151,7 +155,7 @@ export default async function HomePage() {
               overflow: "hidden",
             }}
           >
-            <div style={{ transform: "scale(0.42)", transformOrigin: "top left", width: 794, height: 520, pointerEvents: "none" }}>
+            <div className="landing-cv-preview" style={{ transform: "scale(0.42)", transformOrigin: "top left", width: 794, height: 520, pointerEvents: "none" }}>
               <CVPreview data={{ ...dummyCVData, userId: "" }} />
             </div>
           </div>
