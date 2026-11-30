@@ -61,12 +61,21 @@ export async function PATCH(
   }
 
   const body = await req.json();
-  const rotation = typeof body.rotation === "number" ? body.rotation : 0;
+  const rotation = typeof body.rotation === "number" ? body.rotation : undefined;
+  const title = typeof body.title === "string" ? body.title : undefined;
+  const category = typeof body.category === "string" ? body.category : undefined;
+  const customCategory = typeof body.customCategory === "string" ? body.customCategory : undefined;
+
+  const update: any = { updatedAt: new Date().toISOString() };
+  if (rotation !== undefined) update.rotation = rotation;
+  if (title !== undefined) update.title = title;
+  if (category !== undefined) update.category = category;
+  if (customCategory !== undefined) update.customCategory = customCategory;
 
   const db = await getDb();
   const result = await db.collection("documents").updateOne(
     { _id: new ObjectId(id), userId: user.id },
-    { $set: { rotation, updatedAt: new Date().toISOString() } }
+    { $set: update }
   );
 
   if (result.matchedCount === 0) {

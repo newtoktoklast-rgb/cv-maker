@@ -46,6 +46,11 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
   const [newCatInput, setNewCatInput] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [previewDoc, setPreviewDoc] = useState<UserDocument | null>(null);
+  const [editingDoc, setEditingDoc] = useState<UserDocument | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editRotation, setEditRotation] = useState(0);
+  const [editFile, setEditFile] = useState<File | null>(null);
+  const [isUpdating, setIsUpdating] = useState(false);
 
   // Extract unique custom categories from existing documents
   const existingCustomCats = Array.from(
@@ -194,6 +199,69 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
     }
   };
 
+
+  const openEditModal = (doc: UserDocument) => {
+    setEditingDoc(doc);
+    setEditTitle(doc.title);
+    setEditRotation(doc.rotation || 0);
+    setEditFile(null);
+  };
+
+  const closeEditModal = () => {
+    setEditingDoc(null);
+    setEditTitle("");
+    setEditRotation(0);
+    setEditFile(null);
+  };
+
+  const handleUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingDoc) return;
+    setIsUpdating(true);
+    try {
+      if (editFile) {
+        // Replace file: upload new, then delete old
+        const formData = new FormData();
+        formData.append("file", editFile);
+        formData.append("title", editTitle.trim() || editingDoc.title);
+        formData.append("category", editingDoc.category);
+        formData.append("customCategory", editingDoc.customCategory || "");
+
+        const res = await fetch("/api/documents", { method: "POST", body: formData });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.error || "Upload failed");
+        }
+        const newDoc = await res.json();
+
+        // Delete old file/doc
+        await fetch(`/api/documents/${editingDoc._id}`, { method: "DELETE" });
+
+        setDocuments((prev) => [newDoc, ...prev.filter((d) => d._id !== editingDoc._id)]);
+      } else {
+        // Update metadata only
+        const res = await fetch(`/api/documents/${editingDoc._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: editTitle.trim() || editingDoc.title, rotation: editRotation }),
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.error || "Update failed");
+        }
+        setDocuments((prev) =>
+          prev.map((d) =>
+            d._id === editingDoc._id ? { ...d, title: editTitle.trim() || editingDoc.title, rotation: editRotation } : d
+          )
+        );
+      }
+      closeEditModal();
+    } catch (err: any) {
+      alert(err.message || "Update failed");
+    } finally {
+      setIsUpdating(false);
+    }
+  };
 
   const openUploadModal = (presetCat?: string) => {
     const target = presetCat || selectedCategory;
@@ -490,6 +558,13 @@ const showGroupHeading = false;
 
                 {/* Actions */}
                 <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem" }}>
+                  <button
+                    className="btn-secondary"
+                    onClick={() => openEditModal(doc)}
+                    style={{ flex: 1, padding: "0.45rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
+                  >
+                    <span>Edit</span>
+                  </button>
                   <button
                     className="btn-secondary"
                     onClick={() => setPreviewDoc(doc)}
@@ -842,6 +917,39 @@ const showGroupHeading = false;
           </div>
         </div>
       )}
+      {editingDoc && (
+        <div className="modal-backdrop" onClick={closeEditModal}>
+          <div className="glass-card modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 440, padding: "1.5rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+              <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: 0 }}>Edit Document</h3>
+              <button onClick={closeEditModal} style={{ background: "none", border: "none", color: "var(--text-tertiary)", fontSize: "1.5rem", cursor: "pointer" }}>×</button>
+            </div>
+            <form onSubmit={handleUpdate}>
+              <div style={{ marginBottom: "1rem" }}>
+                <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.4rem" }}>Title</label>
+                <input className="form-input" value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
+              </div>
+              {editingDoc.fileType === "image" && (
+                <div style={{ marginBottom: "1rem" }}>
+                  <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.4rem" }}>Rotation (degrees)</label>
+                  <input type="number" className="form-input" value={editRotation} onChange={(e) => setEditRotation(Number(e.target.value))} />
+                </div>
+              )}
+              <div style={{ marginBottom: "1.25rem" }}>
+                <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.4rem" }}>Replace file (optional)</label>
+                <input type="file" className="form-input" onChange={(e) => setEditFile(e.target.files?.[0] || null)} />
+              </div>
+              <div style={{ display: "flex", gap: "0.75rem", justifyContent: "flex-end" }}>
+                <button type="button" className="btn-secondary" onClick={closeEditModal} style={{ width: "auto", padding: "0.5rem 1rem" }}>Cancel</button>
+                <button type="submit" className="btn-primary" disabled={isUpdating} style={{ width: "auto", padding: "0.5rem 1rem" }}>
+                  {isUpdating ? "Saving..." : "Save"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
