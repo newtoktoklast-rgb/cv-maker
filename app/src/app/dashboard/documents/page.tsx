@@ -2,34 +2,19 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "@/lib/db";
-import DashboardClient from "../dashboard-client";
+import DocumentVault from "@/components/documents/DocumentVault";
+import Link from "next/link";
 
 export default async function DocumentsPage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/sign-in");
 
   const db = await getDb();
-  const [cvDocs, letterDocs, userDocuments] = await Promise.all([
-    db.collection("cvs").find({ userId: session.user.id }).sort({ updatedAt: -1 }).toArray(),
-    db.collection("cover_letters").find({ userId: session.user.id }).sort({ updatedAt: -1 }).toArray(),
-    db.collection("documents").find({ userId: session.user.id }).sort({ createdAt: -1 }).toArray(),
-  ]);
-
-  const mappedCVs = cvDocs.map((cv) => ({
-    _id: cv._id.toString(),
-    templateId: cv.templateId,
-    personalInfo: cv.personalInfo,
-    updatedAt: cv.updatedAt,
-  }));
-
-  const mappedLetters = letterDocs.map((l) => ({
-    _id: l._id.toString(),
-    cvId: l.cvId,
-    title: l.title,
-    templateId: l.templateId,
-    recipient: l.recipient,
-    updatedAt: l.updatedAt,
-  }));
+  const userDocuments = await db
+    .collection("documents")
+    .find({ userId: session.user.id })
+    .sort({ createdAt: -1 })
+    .toArray();
 
   const mappedDocuments = userDocuments.map((doc) => ({
     _id: doc._id.toString(),
@@ -44,16 +29,31 @@ export default async function DocumentsPage() {
     publicId: doc.publicId || "",
     rotation: doc.rotation || 0,
     createdAt: doc.createdAt,
-
     updatedAt: doc.updatedAt,
   }));
 
   return (
-    <DashboardClient
-      user={{ name: session.user.name, email: session.user.email }}
-      cvs={mappedCVs}
-      coverLetters={mappedLetters}
-      documents={mappedDocuments}
-    />
+    <div className="dashboard-layout">
+      <nav className="dashboard-nav">
+        <Link href="/dashboard" className="dashboard-nav-brand">
+          <div className="dashboard-nav-brand-icon">
+            <svg viewBox="0 0 24 24"><path fill="#030303" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+          </div>
+          <span>CV Studio</span>
+        </Link>
+        <div className="dashboard-nav-right">
+          <Link href="/dashboard" className="btn-secondary btn-sm">Back</Link>
+        </div>
+      </nav>
+      <main className="dashboard-content">
+        <div className="dashboard-header">
+          <div>
+            <h1>Documents</h1>
+            <p>Manage your files.</p>
+          </div>
+        </div>
+        <DocumentVault initialDocuments={mappedDocuments} />
+      </main>
+    </div>
   );
 }
