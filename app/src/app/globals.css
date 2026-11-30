@@ -163,6 +163,17 @@ input, select, textarea {
   padding: 2.5rem 1.25rem;
 }
 
+.auth-back-link {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+.auth-back-link:hover {
+  color: var(--text-primary);
+}
+
 .glass-card {
   background: var(--bg-card);
   border: 1px solid var(--border-default);
