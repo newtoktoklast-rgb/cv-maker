@@ -1,0 +1,15 @@
+Create a single animated SVG illustration for a dark-themed landing page section about "MCP integration" for a CV/document management app. The SVG should be a wide horizontal flow (viewBox 0 0 900 220) with white strokes on a transparent background, stroke-width 2, round caps/joins, fill none.
+
+The illustration should show this sequence from left to right:
+1. A stack of document pages (rectangles with lines) sliding into a vault/folder.
+2. The vault merging them into a single PDF document.
+3. The merged PDF floating up into a cloud.
+4. From the cloud, data flows to a simple AI robot head (rounded rectangle with two eyes and a mouth).
+
+Use CSS keyframe animations (defined in a <style> inside the SVG or provided separately) to animate:
+- Documents sliding into the vault (translate + fade loop).
+- The merged PDF appearing with a scale/opacity pulse.
+- The cloud and AI bot gently floating (translateY).
+- Dashed flow lines connecting each stage.
+
+Style: minimal, clean white line art, no fills except subtle opacity, modern and professional. Provide only the SVG markup (and optional CSS) so it can be pasted directly into a React/Next.js page. Ensure all elements use transform-box: fill-box and transform-origin: center for correct animation.
