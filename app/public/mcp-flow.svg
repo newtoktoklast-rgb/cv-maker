@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" fill="none">
+  <style>
+    * {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .line {
+      stroke: #FFFFFF;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .subtle {
+      opacity: 0.45;
+    }
+    .flow {
+      stroke: #FFFFFF;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 5 7;
+      animation: flow 1.5s linear infinite;
+    }
+    .documents {
+      animation: slide 2.8s ease-in-out infinite;
+    }
+    .document-back {
+      animation: slide-back 2.8s ease-in-out infinite;
+    }
+    .pdf {
+      animation: pdf-appear 2.8s ease-in-out infinite;
+    }
+    .cloud {
+      animation: float 3.5s ease-in-out infinite;
+    }
+    .robot {
+      animation: float 3.5s ease-in-out infinite reverse;
+    }
+    .data-flow {
+      stroke: #FFFFFF;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 4 6;
+      animation: flow 1.2s linear infinite;
+    }
+    @keyframes slide {
+      0%, 10% { transform: translateX(0); opacity: 1; }
+      55%, 75% { transform: translateX(75px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slide-back {
+      0%, 15% { transform: translateX(0); opacity: 0.7; }
+      60%, 80% { transform: translateX(65px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 0.7; }
+    }
+    @keyframes pdf-appear {
+      0%, 45% { transform: scale(0.7); opacity: 0; }
+      65%, 85% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.7); opacity: 0; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes flow {
+      to { stroke-dashoffset: -24; }
+    }
+  </style>
+  <g class="line">
+    <g class="document-back subtle">
+      <rect x="38" y="70" width="52" height="68" rx="4"/>
+      <path d="M48 87H79 M48 98H79 M48 109H73"/>
+    </g>
+    <g class="documents">
+      <rect x="22" y="59" width="52" height="68" rx="4"/>
+      <path d="M32 76H63 M32 87H63 M32 98H57"/>
+      <path d="M32 110H49"/>
+    </g>
+    <g class="documents">
+      <rect x="48" y="82" width="52" height="68" rx="4"/>
+      <path d="M58 99H89 M58 110H89 M58 121H83"/>
+    </g>
+    <g>
+      <path d="M148 103H174L187 88H237Q244 88 244 96V145Q244 152 237 152H148Q141 152 141 145V110Q141 103 148 103Z"/>
+      <path d="M141 116H244"/>
+      <circle cx="193" cy="132" r="9"/>
+      <path d="M193 123V141 M184 132H202"/>
+      <path d="M161 152V160H225V152" class="subtle"/>
+    </g>
+    <path class="flow" d="M255 119H355"/>
+    <path d="M347 112L355 119L347 126"/>
+    <g class="pdf">
+      <path d="M382 65H426L448 87V158H382Z"/>
+      <path d="M426 65V87H448"/>
+      <path d="M393 103H436 M393 114H436 M393 125H428"/>
+      <rect x="391" y="137" width="33" height="13" rx="3"/>
+      <path d="M397 143H418" stroke-width="1.5"/>
+    </g>
+    <path class="flow" d="M462 119H555"/>
+    <path d="M547 112L555 119L547 126"/>
+    <g class="cloud">
+      <path d="M603 141H681Q700 141 700 123Q700 107 684 103Q682 78 656 78Q637 78 628 94Q604 87 592 106Q573 110 573 126Q573 141 603 141Z"/>
+      <path d="M635 112V132 M627 120L635 112L643 120"/>
+      <path d="M650 112V132 M642 120L650 112L658 120"/>
+      <circle cx="642" cy="132" r="2"/>
+    </g>
+    <path class="data-flow" d="M705 119H765"/>
+    <path d="M757 112L765 119L757 126"/>
+    <g class="robot">
+      <rect x="780" y="77" width="88" height="79" rx="17"/>
+      <path d="M824 77V65"/>
+      <circle cx="824" cy="61" r="4"/>
+      <circle cx="806" cy="109" r="5"/>
+      <circle cx="842" cy="109" r="5"/>
+      <path d="M809 132Q824 143 839 132"/>
+      <path d="M780 105H773 M868 105H875"/>
+      <path d="M795 156V165 M853 156V165"/>
+    </g>
+  </g>
+</svg>

@@ -244,48 +244,7 @@ export default async function HomePage() {
             .mcp-anim { animation: mcp-float 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
           `}</style>
           <div style={{ marginTop: "2rem", borderRadius: 20, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", padding: "2rem", overflow: "hidden" }}>
-            <svg viewBox="0 0 900 220" style={{ width: "100%", height: "auto" }}>
-              <g stroke="rgba(255,255,255,0.85)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                {/* Documents */}
-                <g className="mcp-doc" transform="translate(40,60)">
-                  <rect x="0" y="0" width="46" height="60" rx="4" />
-                  <path d="M8 18h30M8 28h30M8 38h20" />
-                </g>
-                <g className="mcp-doc" transform="translate(60,70)" style={{ animationDelay: "0.3s" }}>
-                  <rect x="0" y="0" width="46" height="60" rx="4" />
-                  <path d="M8 18h30M8 28h30M8 38h20" />
-                </g>
-                {/* Vault */}
-                <g className="mcp-anim" transform="translate(200,55)">
-                  <path d="M0 20h120v80H0z" />
-                  <path d="M0 20l60-20 60 20" />
-                  <circle cx="60" cy="60" r="10" />
-                </g>
-                {/* Merged PDF */}
-                <g className="mcp-merged" transform="translate(400,60)">
-                  <rect x="0" y="0" width="52" height="68" rx="4" />
-                  <path d="M8 18h36M8 28h36M8 38h24M8 48h30" />
-                  <path d="M40 0v14h12" />
-                </g>
-                {/* Cloud */}
-                <g className="mcp-anim" transform="translate(560,60)" style={{ animationDelay: "0.6s" }}>
-                  <path d="M20 60a30 30 0 0130-30 40 40 0 0176 0 30 30 0 0130 30 24 24 0 01-24 24H44a24 24 0 01-24-24z" />
-                </g>
-                {/* AI bot */}
-                <g className="mcp-anim" transform="translate(740,50)" style={{ animationDelay: "0.9s" }}>
-                  <rect x="0" y="0" width="70" height="55" rx="10" />
-                  <circle cx="22" cy="28" r="6" />
-                  <circle cx="48" cy="28" r="6" />
-                  <path d="M20 42h30" />
-                  <path d="M35 0v-12M25 -12h20" />
-                </g>
-                {/* Flow lines */}
-                <path d="M120 90h60" stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
-                <path d="M320 90h60" stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
-                <path d="M452 90h90" stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
-                <path d="M650 90h70" stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
-              </g>
-            </svg>
+            <img src="/mcp-flow.svg" alt="MCP flow illustration" style={{ width: "100%", height: "auto" }} />
             <div style={{ marginTop: "1.5rem", display: "grid", gap: "0.75rem", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", textAlign: "center" }}>
               {[
                 { title: "Store", desc: "Save documents" },
