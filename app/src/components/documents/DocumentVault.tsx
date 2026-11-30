@@ -345,6 +345,7 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
         </div>
 
       ) : (
+        <>
         <div
           style={{
             display: "grid",
@@ -533,6 +534,7 @@ const showGroupHeading = selectedCategory === "ALL" && catLabel !== prevCatLabel
             <button className="btn-secondary" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} style={{ width: "auto", padding: "0.4rem 0.8rem", fontSize: "0.8rem" }}>Next</button>
           </div>
         )}
+        </>
       )}
 
       {/* Add Custom Category Name Modal (Triggered by + Sign) */}
