@@ -226,33 +226,78 @@ export default async function HomePage() {
             Store your documents here, merge specific PDFs, and access everything anywhere. Connect your AI assistant via MCP so it can read your profile, CVs, and files to help you better.
           </p>
           <style>{`
-            @keyframes mcp-draw {
-              0% { stroke-dashoffset: 200; opacity: 0.3; }
-              100% { stroke-dashoffset: 0; opacity: 1; }
+            @keyframes mcp-float {
+              0%, 100% { transform: translateY(0px); }
+              50% { transform: translateY(-6px); }
             }
-            .mcp-illustration path, .mcp-illustration circle, .mcp-illustration line, .mcp-illustration polyline {
-              stroke-dasharray: 200;
-              stroke-dashoffset: 200;
-              animation: mcp-draw 2s ease forwards;
+            @keyframes mcp-slide {
+              0% { transform: translateX(0); opacity: 1; }
+              100% { transform: translateX(120px); opacity: 0; }
             }
+            @keyframes mcp-appear {
+              0% { opacity: 0; transform: scale(0.8); }
+              100% { opacity: 1; transform: scale(1); }
+            }
+            .mcp-anim { animation: mcp-float 3s ease-in-out infinite; }
+            .mcp-doc { animation: mcp-slide 2.4s ease-in-out infinite; }
+            .mcp-merged { animation: mcp-appear 2.4s ease-in-out infinite; animation-delay: 1.2s; }
           `}</style>
-          <div style={{ marginTop: "2rem", display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-            {[
-              { title: "Store documents", desc: "Keep certificates, IDs, and references in one secure vault.", icon: "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" },
-              { title: "Merge PDFs", desc: "Combine selected documents into a single PDF.", icon: "M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM9 13h6M9 17h6" },
-              { title: "Access anywhere", desc: "Reach your files from any device, anytime.", icon: "M12 2a10 10 0 100 20 10 10 0 000-20zm0 0c2.5 3 4 6.5 4 10s-1.5 7-4 10m0-20c-2.5 3-4 6.5-4 10s1.5 7 4 10M2 12h20" },
-              { title: "AI via MCP", desc: "Let your AI assistant read your data with permission.", icon: "M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4zm-6 18v-2a6 6 0 0112 0v2" },
-            ].map((f) => (
-              <div key={f.title} style={{ borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", padding: "1.25rem" }}>
-                <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(99,102,241,0.12)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "0.75rem" }}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" strokeWidth="1.8" style={{ width: 20, height: 20 }} className="mcp-illustration">
-                    <path d={f.icon} />
-                  </svg>
+          <div style={{ marginTop: "2rem", borderRadius: 20, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", padding: "2rem", overflow: "hidden" }}>
+            <svg viewBox="0 0 900 220" style={{ width: "100%", height: "auto" }}>
+              <g stroke="rgba(255,255,255,0.85)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                {/* Documents */}
+                <g className="mcp-doc" transform="translate(40,60)">
+                  <rect x="0" y="0" width="46" height="60" rx="4" />
+                  <path d="M8 18h30M8 28h30M8 38h20" />
+                </g>
+                <g className="mcp-doc" transform="translate(60,70)" style={{ animationDelay: "0.3s" }}>
+                  <rect x="0" y="0" width="46" height="60" rx="4" />
+                  <path d="M8 18h30M8 28h30M8 38h20" />
+                </g>
+                {/* Vault */}
+                <g className="mcp-anim" transform="translate(200,55)">
+                  <path d="M0 20h120v80H0z" />
+                  <path d="M0 20l60-20 60 20" />
+                  <circle cx="60" cy="60" r="10" />
+                </g>
+                {/* Merged PDF */}
+                <g className="mcp-merged" transform="translate(400,60)">
+                  <rect x="0" y="0" width="52" height="68" rx="4" />
+                  <path d="M8 18h36M8 28h36M8 38h24M8 48h30" />
+                  <path d="M40 0v14h12" />
+                </g>
+                {/* Cloud */}
+                <g className="mcp-anim" transform="translate(560,60)" style={{ animationDelay: "0.6s" }}>
+                  <path d="M20 60a30 30 0 0130-30 40 40 0 0176 0 30 30 0 0130 30 24 24 0 01-24 24H44a24 24 0 01-24-24z" />
+                </g>
+                {/* AI bot */}
+                <g className="mcp-anim" transform="translate(740,50)" style={{ animationDelay: "0.9s" }}>
+                  <rect x="0" y="0" width="70" height="55" rx="10" />
+                  <circle cx="22" cy="28" r="6" />
+                  <circle cx="48" cy="28" r="6" />
+                  <path d="M20 42h30" />
+                  <path d="M35 0v-12M25 -12h20" />
+                </g>
+                {/* Flow lines */}
+                <path d="M120 90h60" stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
+                <path d="M320 90h60" stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
+                <path d="M452 90h90" stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
+                <path d="M650 90h70" stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />
+              </g>
+            </svg>
+            <div style={{ marginTop: "1.5rem", display: "grid", gap: "0.75rem", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", textAlign: "center" }}>
+              {[
+                { title: "Store", desc: "Save documents" },
+                { title: "Merge", desc: "Combine PDFs" },
+                { title: "Access", desc: "Anywhere" },
+                { title: "AI", desc: "Knows you" },
+              ].map((f) => (
+                <div key={f.title}>
+                  <p style={{ margin: 0, fontWeight: 600, color: "#fff" }}>{f.title}</p>
+                  <p style={{ margin: "0.25rem 0 0", fontSize: "0.8rem", color: "rgba(255,255,255,0.5)" }}>{f.desc}</p>
                 </div>
-                <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 600, color: "#fff" }}>{f.title}</h3>
-                <p style={{ marginTop: "0.5rem", fontSize: "0.85rem", lineHeight: 1.6, color: "rgba(255,255,255,0.6)", margin: 0 }}>{f.desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
 
