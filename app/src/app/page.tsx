@@ -62,7 +62,13 @@ export default async function HomePage() {
       </nav>
 
       <main className="landing-container" style={{ paddingTop: "7rem" }}>
-        <div style={{ width: "100%", maxWidth: 1280, margin: "0 auto", display: "grid", gap: "2.5rem", gridTemplateColumns: "minmax(0,1.05fr) minmax(320px,0.95fr)", alignItems: "center" }}>
+        <style>{`
+          @media (max-width: 900px) {
+            .landing-hero-grid { grid-template-columns: 1fr !important; }
+            .landing-hero-cards { height: 300px !important; }
+          }
+        `}</style>
+        <div className="landing-hero-grid" style={{ width: "100%", maxWidth: 1280, margin: "0 auto", display: "grid", gap: "2.5rem", gridTemplateColumns: "minmax(0,1.05fr) minmax(320px,0.95fr)", alignItems: "center" }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
             <h1
               style={{
@@ -139,6 +145,7 @@ export default async function HomePage() {
             .landing-cv-preview .cv-preview-wrapper { box-shadow: none; }
           `}</style>
           <div
+            className="landing-hero-cards"
             style={{
               position: "relative",
               width: "100%",
