@@ -7,6 +7,7 @@ import ExecutiveTemplate from "@/components/templates/ExecutiveTemplate";
 import MinimalistTemplate from "@/components/templates/MinimalistTemplate";
 import CreativeTemplate from "@/components/templates/CreativeTemplate";
 import TechnicalTemplate from "@/components/templates/TechnicalTemplate";
+import EuropassTemplate from "@/components/templates/EuropassTemplate";
 import { useRef } from "react";
 
 interface Props {
@@ -68,6 +69,7 @@ export default function CVPreview({ data }: Props) {
           {data.templateId === "minimalist" && <MinimalistTemplate data={data} />}
           {data.templateId === "creative" && <CreativeTemplate data={data} />}
           {data.templateId === "technical" && <TechnicalTemplate data={data} />}
+          {data.templateId === "europass" && <EuropassTemplate data={data} />}
         </div>
       </div>
     </div>

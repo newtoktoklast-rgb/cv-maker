@@ -56,6 +56,13 @@ const templates: {
     badge: "DevOps",
     colors: ["#0f172a", "#6366f1", "#10b981"],
   },
+  {
+    id: "europass",
+    name: "Europass Standard",
+    description: "EU-standard layout with blue header and structured sections",
+    badge: "Europass",
+    colors: ["#003399", "#e8ecf4", "#ffffff"],
+  },
 ];
 
 export default function TemplateSelector({ selected, onSelect }: Props) {
@@ -175,6 +182,25 @@ export default function TemplateSelector({ selected, onSelect }: Props) {
                   </div>
                 </div>
               )}
+            {t.id === "europass" && (
+              <div className="mini-classic" style={{ background: "#ffffff" }}>
+                <div style={{ background: "#003399", padding: "6px 8px", display: "flex", alignItems: "center", gap: 6 }}>
+                  <div style={{ width: 18, height: 18, borderRadius: "50%", background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.4)" }} />
+                  <div className="mini-line w60" style={{ height: 4, background: "#ffffff" }} />
+                </div>
+                <div style={{ background: "#e8ecf4", padding: "4px 8px", display: "flex", gap: 8, fontSize: 0 }}>
+                  <div className="mini-line-dark w30" style={{ height: 2, background: "#1a1a1a" }} />
+                  <div className="mini-line-dark w30" style={{ height: 2, background: "#1a1a1a" }} />
+                </div>
+                <div style={{ padding: "6px 8px" }}>
+                  <div className="mini-line-dark w40" style={{ height: 3, background: "#003399", marginBottom: 4 }} />
+                  <div className="mini-line-dark w90" />
+                  <div className="mini-line-dark w80" />
+                  <div className="mini-line-dark w40" style={{ height: 3, background: "#003399", marginTop: 6, marginBottom: 4 }} />
+                  <div className="mini-line-dark w85" />
+                </div>
+              </div>
+            )}
             </div>
             <div className="template-card-info">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 3 }}>

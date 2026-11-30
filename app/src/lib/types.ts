@@ -52,7 +52,7 @@ export interface CustomSection {
   items: CustomSectionItem[];
 }
 
-export type TemplateId = "modern" | "classic" | "executive" | "minimalist" | "creative" | "technical";
+export type TemplateId = "modern" | "classic" | "executive" | "minimalist" | "creative" | "technical" | "europass";
 
 export interface CVData {
   _id?: string;
