@@ -947,7 +947,7 @@ export default function CVBuilder({
                 onSelect={(id) => setFormData((prev) => ({ ...prev, templateId: id }))}
               />
             </div>
-            <AtsScoreCard cv={{ ...formData, userId: "" }} />
+            <AtsScoreCard cv={formData} />
           )}
 
           {/* Navigation */}

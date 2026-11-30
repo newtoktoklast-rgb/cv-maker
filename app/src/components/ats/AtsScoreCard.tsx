@@ -12,7 +12,7 @@ interface AtsAnalysis {
   strengths: string[];
 }
 
-export default function AtsScoreCard({ cv }: { cv: CVData }) {
+export default function AtsScoreCard({ cv }: { cv: Omit<CVData, "userId"> }) {
   const [jobDescription, setJobDescription] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
