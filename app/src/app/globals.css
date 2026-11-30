@@ -2134,7 +2134,7 @@ input, select, textarea {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #0f172a;
+  color: #6366f1;
   margin-bottom: 4px;
   padding-bottom: 2px;
   border-bottom: 1.5px solid #6366f1;
@@ -2592,7 +2592,7 @@ input, select, textarea {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #090a10;
+  color: #6366f1;
   margin-bottom: 0.6rem;
 }
 .cv-min-text {
@@ -2912,7 +2912,7 @@ input, select, textarea {
 .cv-tech-section-title {
   font-size: 0.78rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #6366f1;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 0.65rem;
