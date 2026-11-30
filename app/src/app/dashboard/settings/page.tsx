@@ -63,26 +63,6 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: "1.5rem", maxWidth: 520, marginBottom: "1rem" }}>
-          <h3 style={{ marginTop: 0 }}>Linked accounts</h3>
-          <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
-            Link a Google account to sign in with Google using this profile.
-          </p>
-          <button
-            className="btn-secondary"
-            onClick={async () => {
-              try {
-                await authClient.$fetch("/link-social", { method: "POST", body: { provider: "google", callbackURL: "/dashboard/settings" } });
-              } catch (e: any) {
-                setStatus(e.message || "Failed to link account");
-              }
-            }}
-            style={{ width: "auto", padding: "0.5rem 1rem", marginTop: "0.75rem" }}
-          >
-            Link Google account
-          </button>
-        </div>
-
         <div className="glass-card" style={{ padding: "1.5rem", maxWidth: 520 }}>
           <h3 style={{ marginTop: 0 }}>Email verification</h3>
           <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
