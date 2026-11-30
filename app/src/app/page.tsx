@@ -217,6 +217,29 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <section style={{ width: "100%", maxWidth: 1280, margin: "6rem auto 0" }}>
+          <p style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.22em", color: "rgba(255,255,255,0.45)", margin: 0 }}>MCP integration</p>
+          <h2 style={{ marginTop: "0.75rem", fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff", maxWidth: 720 }}>
+            Let your AI know about you.
+          </h2>
+          <p style={{ marginTop: "0.75rem", fontSize: "1rem", color: "rgba(255,255,255,0.6)", maxWidth: 720 }}>
+            Store your documents here, merge specific PDFs, and access everything anywhere. Connect your AI assistant via MCP so it can read your profile, CVs, and files to help you better.
+          </p>
+          <div style={{ marginTop: "2rem", display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+            {[
+              { title: "Store documents", desc: "Keep certificates, IDs, and references in one secure vault." },
+              { title: "Merge PDFs", desc: "Combine selected documents into a single PDF." },
+              { title: "Access anywhere", desc: "Reach your files from any device, anytime." },
+              { title: "AI via MCP", desc: "Let your AI assistant read your data with permission." },
+            ].map((f) => (
+              <div key={f.title} style={{ borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", padding: "1.25rem" }}>
+                <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 600, color: "#fff" }}>{f.title}</h3>
+                <p style={{ marginTop: "0.5rem", fontSize: "0.85rem", lineHeight: 1.6, color: "rgba(255,255,255,0.6)", margin: 0 }}>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section style={{ width: "100%", maxWidth: 1280, margin: "6rem auto 0", textAlign: "center" }}>
           <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff" }}>
             Ready when you are
