@@ -363,7 +363,7 @@ const prevCatLabel =
       ? paginatedDocs[index - 1].customCategory || "Custom"
       : paginatedDocs[index - 1].category
     : null;
-const showGroupHeading = selectedCategory === "ALL" && catLabel !== prevCatLabel;
+const showGroupHeading = false;
 
             return (
               <>
