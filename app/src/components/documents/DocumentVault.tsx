@@ -372,7 +372,7 @@ const showGroupHeading = false;
                     {catLabel}
                   </h3>
                 )}
-                <div key={doc._id} className="glass-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "1.25rem" }}>
+                <div key={doc._id} className="glass-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "0.9rem" }}>
                 <div>
                   {/* Category Tag & File Type */}
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.85rem" }}>
@@ -418,7 +418,7 @@ const showGroupHeading = false;
                   <div
                     onClick={() => setPreviewDoc(doc)}
                     style={{
-                      height: 140,
+                      height: 100,
                       borderRadius: "var(--radius-sm)",
                       background: "var(--bg-secondary)",
                       border: "1px dashed var(--border-default)",
