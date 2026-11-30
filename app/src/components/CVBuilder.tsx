@@ -941,13 +941,15 @@ export default function CVBuilder({
 
           {/* Step 5: Preview + Template */}
           {step === 5 && (
-            <div className="builder-section animate-in">
-              <TemplateSelector
+            <>
+              <div className="builder-section animate-in">
+                <TemplateSelector
                 selected={formData.templateId}
                 onSelect={(id) => setFormData((prev) => ({ ...prev, templateId: id }))}
               />
             </div>
             <AtsScoreCard cv={formData} />
+          </>
           )}
 
           {/* Navigation */}
