@@ -1,37 +1,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap');
 
 :root {
-  --bg-primary: #ffffff;
-  --bg-secondary: #fafafa;
-  --bg-tertiary: #f4f4f5;
-  --bg-card: #ffffff;
-  --bg-card-hover: #fafafa;
-  --bg-input: #ffffff;
-  --bg-input-focus: #ffffff;
+  --bg-primary: #030303;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #111111;
+  --bg-card: #0b0b10;
+  --bg-card-hover: #12121a;
+  --bg-input: #0f0f14;
+  --bg-input-focus: #14141c;
 
-  --text-primary: #09090b;
-  --text-secondary: #71717a;
-  --text-tertiary: #a1a1aa;
-  --text-link: #18181b;
-  --text-link-hover: #09090b;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-tertiary: rgba(255, 255, 255, 0.45);
+  --text-link: #a5b4fc;
+  --text-link-hover: #c7d2fe;
 
-  --accent-primary: #18181b;
-  --accent-primary-hover: #09090b;
-  --accent-soft: rgba(24, 24, 27, 0.06);
-  --accent-glow: rgba(24, 24, 27, 0.12);
-  --accent-warm: #52525b;
-  --accent-warm-soft: rgba(82, 82, 91, 0.08);
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --accent-glow: rgba(99, 102, 241, 0.25);
+  --accent-warm: #f43f5e;
+  --accent-warm-soft: rgba(244, 63, 94, 0.12);
 
-  --border-default: #e4e4e7;
-  --border-subtle: #f4f4f5;
-  --border-hover: #d4d4d8;
-  --border-focus: #18181b;
-  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-focus: #6366f1;
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-  --error: #dc2626;
-  --error-bg: rgba(220, 38, 38, 0.06);
-  --success: #16a34a;
-  --success-bg: rgba(22, 163, 74, 0.06);
+  --error: #f87171;
+  --error-bg: rgba(248, 113, 113, 0.1);
+  --success: #4ade80;
+  --success-bg: rgba(74, 222, 128, 0.1);
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -58,7 +58,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light;
+  color-scheme: dark;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -91,7 +91,7 @@ input, select, textarea {
 }
 
 ::selection {
-  background: #09090b;
+  background: #6366f1;
   color: #ffffff;
 }
 
@@ -103,11 +103,11 @@ input, select, textarea {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
+  background: rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-pill);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .auth-background {

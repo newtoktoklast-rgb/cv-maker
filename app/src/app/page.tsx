@@ -7,20 +7,65 @@ export default async function HomePage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (session) redirect("/dashboard");
 
+  const codeLines = [
+    "const cv = await fetch('/api/cv', {",
+    "  method: 'POST',",
+    "  headers: { 'content-type': 'application/json' },",
+    "  body: JSON.stringify({",
+    "    templateId: 'modern',",
+    "    personalInfo: { fullName: 'Ada Lovelace' },",
+    "  }),",
+    "});",
+    "",
+    "const result = await cv.json();",
+    "if (!result._id) throw new Error('Save failed');",
+    "",
+    "return result;",
+  ];
+
   return (
     <>
-      <div className="auth-background">
+      <div className="auth-background" style={{ background: "#030303" }}>
         <div className="auth-grid-overlay" />
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "radial-gradient(circle at 50% 42%, rgba(255,255,255,0.08) 0%, transparent 22%), radial-gradient(circle at 20% 28%, rgba(99,102,241,0.22) 0%, transparent 30%), radial-gradient(circle at 80% 72%, rgba(244,63,94,0.18) 0%, transparent 28%)",
+            pointerEvents: "none",
+          }}
+        />
       </div>
 
       <nav className="landing-nav">
         <div className="landing-nav-brand">
-          <div className="auth-logo-icon" style={{ width: 30, height: 30, borderRadius: 6 }}>
-            <svg viewBox="0 0 24 24" style={{ width: 16, height: 16 }}>
-              <path fill="white" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z"/>
+          <div className="auth-logo-icon" style={{ width: 28, height: 28, borderRadius: 6, background: "#ffffff" }}>
+            <svg viewBox="0 0 24 24" style={{ width: 14, height: 14 }}>
+              <path fill="#030303" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z" />
             </svg>
           </div>
-          <span style={{ fontWeight: 700, letterSpacing: "-0.02em", fontSize: "1rem", color: "var(--text-primary)" }}>CV Studio</span>
+          <span style={{ fontWeight: 700, letterSpacing: "-0.02em", fontSize: "1rem", color: "var(--text-primary)" }}>
+            CV Studio
+          </span>
+          <span
+            style={{
+              marginLeft: 6,
+              display: "inline-flex",
+              alignItems: "center",
+              borderRadius: 9999,
+              border: "1px solid rgba(255,255,255,0.15)",
+              background: "rgba(255,255,255,0.08)",
+              padding: "2px 8px",
+              fontSize: 9,
+              fontWeight: 600,
+              textTransform: "uppercase",
+              letterSpacing: "0.18em",
+              color: "#fff",
+            }}
+          >
+            Beta
+          </span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
           <Link href="/sign-in" className="btn-secondary" style={{ width: "auto", padding: "0.45rem 1rem", fontSize: "0.82rem" }}>
@@ -32,55 +77,192 @@ export default async function HomePage() {
         </div>
       </nav>
 
-      <main className="landing-container">
-        <div className="landing-content">
-          <div className="landing-pill">
-            <span className="landing-pill-dot" />
-            ATS-optimised · Print-perfect PDF
+      <main className="landing-container" style={{ paddingTop: "7rem" }}>
+        <div style={{ width: "100%", maxWidth: 1280, margin: "0 auto", display: "grid", gap: "2.5rem", gridTemplateColumns: "minmax(0,1.05fr) minmax(320px,0.95fr)", alignItems: "center" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
+            <h1
+              style={{
+                fontSize: "clamp(3rem, 7vw, 7rem)",
+                lineHeight: 0.94,
+                letterSpacing: "-0.045em",
+                fontWeight: 800,
+                margin: 0,
+                background: "linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.72) 100%)",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                color: "transparent",
+              }}
+            >
+              Build CVs.
+              <br />
+              <span style={{ fontWeight: 900 }}>Get hired.</span>
+            </h1>
+            <p
+              style={{
+                marginTop: "1.5rem",
+                maxWidth: 560,
+                fontSize: "clamp(1rem, 1.6vw, 1.25rem)",
+                lineHeight: 1.6,
+                color: "rgba(255,255,255,0.72)",
+              }}
+            >
+              Craft a polished, professional resume in minutes. Live A4 preview, multiple templates, ATS scoring, and one-click PDF export.
+            </p>
+            <div style={{ marginTop: "2rem", display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+              <Link href="/sign-up">
+                <button className="btn-primary" style={{ padding: "0.75rem 1.5rem", fontSize: "0.95rem", minWidth: 148 }}>
+                  Start building
+                </button>
+              </Link>
+              <Link href="/sign-in">
+                <button className="btn-secondary" style={{ padding: "0.75rem 1.5rem", fontSize: "0.95rem", minWidth: 148 }}>
+                  Sign in
+                </button>
+              </Link>
+            </div>
+            <div style={{ marginTop: "1.5rem", display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <div style={{ display: "flex", marginLeft: -8 }}>
+                {["Modern", "Classic", "Executive"].map((t, i) => (
+                  <span
+                    key={t}
+                    style={{
+                      marginLeft: i === 0 ? 0 : -8,
+                      display: "grid",
+                      placeItems: "center",
+                      width: 32,
+                      height: 32,
+                      borderRadius: 9999,
+                      border: "1px solid #030303",
+                      background: "#ffffff",
+                      color: "#030303",
+                      fontSize: 10,
+                      fontWeight: 700,
+                    }}
+                  >
+                    {t[0]}
+                  </span>
+                ))}
+              </div>
+              <div>
+                <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "#fff", margin: 0 }}>3 templates</p>
+                <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.5)", margin: 0 }}>ready to use</p>
+              </div>
+            </div>
           </div>
 
-          <h1>
-            Build resumes that get{" "}
-            <span className="editorial-serif">noticed.</span>
-          </h1>
-
-          <p>
-            Craft a polished, professional CV in minutes. Live A4 preview, multiple templates, and one-click PDF export.
-          </p>
-
-          <div className="landing-buttons">
-            <Link href="/sign-up">
-              <button className="btn-primary" style={{ padding: "0.75rem 2rem", fontSize: "0.95rem" }}>
-                Start for free
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ width: 14, height: 14 }}>
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </button>
-            </Link>
-            <Link href="/sign-in">
-              <button className="btn-secondary" style={{ padding: "0.75rem 2rem", fontSize: "0.95rem" }}>Sign in</button>
-            </Link>
-          </div>
-
-          <div className="landing-showcase">
-            <div className="landing-showcase-item glass-card">
-              <div className="landing-showcase-badge">Atelier</div>
-              <h3 className="landing-showcase-title">Swiss Modernist</h3>
-              <p className="landing-showcase-desc">Asymmetric grid with skill bars. Ideal for engineers and designers.</p>
-            </div>
-            <div className="landing-showcase-item glass-card">
-              <div className="landing-showcase-badge">Meridian</div>
-              <h3 className="landing-showcase-title">Editorial Monograph</h3>
-              <p className="landing-showcase-desc">Literary serif typography with refined margins. For executives and academics.</p>
-            </div>
-            <div className="landing-showcase-item glass-card">
-              <div className="landing-showcase-badge">Metropolis</div>
-              <h3 className="landing-showcase-title">Executive Minimalist</h3>
-              <p className="landing-showcase-desc">Dual-column structure with structured skill chips. Built for leadership roles.</p>
+          <div
+            style={{
+              position: "relative",
+              width: "100%",
+              maxWidth: 560,
+              margin: "0 auto",
+              borderRadius: 22,
+              border: "1px solid rgba(255,255,255,0.08)",
+              background: "rgba(255,255,255,0.04)",
+              padding: "0.625rem",
+              backdropFilter: "blur(12px)",
+              boxShadow: "0 24px 80px rgba(0,0,0,0.35)",
+            }}
+          >
+            <div
+              style={{
+                borderRadius: 18,
+                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(11,11,16,0.95)",
+                overflow: "hidden",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.75rem 1rem", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                <div>
+                  <p style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.22em", color: "rgba(255,255,255,0.45)", margin: 0 }}>frontend</p>
+                  <h3 style={{ margin: "0.5rem 0 0", fontSize: "1.125rem", fontWeight: 600, color: "#fff" }}>Build from your app</h3>
+                </div>
+                <div style={{ display: "flex", gap: 6 }}>
+                  <span style={{ width: 10, height: 10, borderRadius: 9999, background: "rgba(52,211,153,0.8)" }} />
+                  <span style={{ width: 10, height: 10, borderRadius: 9999, background: "rgba(251,191,36,0.7)" }} />
+                  <span style={{ width: 10, height: 10, borderRadius: 9999, background: "rgba(99,102,241,0.75)" }} />
+                </div>
+              </div>
+              <div style={{ padding: "0.75rem 1rem", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                <span
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    borderRadius: 9999,
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "rgba(255,255,255,0.03)",
+                    padding: "4px 12px",
+                    fontSize: 12,
+                    color: "rgba(255,255,255,0.55)",
+                  }}
+                >
+                  app/create-cv.ts
+                </span>
+              </div>
+              <div style={{ padding: "1rem", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 12, lineHeight: 1.6, color: "rgba(255,255,255,0.9)" }}>
+                {codeLines.map((line, idx) => (
+                  <div key={idx} style={{ display: "flex", gap: "1rem" }}>
+                    <span style={{ width: 20, textAlign: "right", color: "rgba(255,255,255,0.2)" }}>{line ? idx + 1 : ""}</span>
+                    <span style={{ whiteSpace: "pre-wrap" }}>{line || " "}</span>
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", borderTop: "1px solid rgba(255,255,255,0.06)", padding: "1rem" }}>
+                <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.7)", margin: 0 }}>Save one CV and normalize the response in your own UI.</p>
+              </div>
             </div>
           </div>
         </div>
+
+        <section style={{ width: "100%", maxWidth: 1280, margin: "6rem auto 0" }}>
+          <p style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.22em", color: "rgba(255,255,255,0.45)", margin: 0 }}>Services available</p>
+          <h2 style={{ marginTop: "0.75rem", fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff", maxWidth: 720 }}>
+            Everything needed to build, tailor, and export a resume.
+          </h2>
+          <div style={{ marginTop: "2rem", display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+            {[
+              { title: "Live A4 preview", desc: "See every change instantly on a print-perfect page." },
+              { title: "Multiple templates", desc: "Modern, classic, executive, and more — switch in one click." },
+              { title: "ATS scoring", desc: "Paste a job description and see how well your CV matches." },
+              { title: "One-click PDF", desc: "Export a clean, print-ready PDF in seconds." },
+            ].map((f) => (
+              <div
+                key={f.title}
+                style={{
+                  borderRadius: 16,
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "rgba(255,255,255,0.03)",
+                  padding: "1.25rem",
+                }}
+              >
+                <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: 600, color: "#fff" }}>{f.title}</h3>
+                <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", lineHeight: 1.6, color: "rgba(255,255,255,0.6)", margin: 0 }}>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section style={{ width: "100%", maxWidth: 1280, margin: "6rem auto 0", textAlign: "center" }}>
+          <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff" }}>
+            Ready when you are
+          </h2>
+          <p style={{ marginTop: "0.75rem", fontSize: "1rem", color: "rgba(255,255,255,0.6)" }}>
+            Build a resume now, or open the dashboard to manage your documents.
+          </p>
+          <div style={{ marginTop: "1.5rem", display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0.75rem" }}>
+            <Link href="/sign-up">
+              <button className="btn-primary" style={{ padding: "0.75rem 1.5rem", fontSize: "0.95rem" }}>Start building</button>
+            </Link>
+            <Link href="/dashboard">
+              <button className="btn-secondary" style={{ padding: "0.75rem 1.5rem", fontSize: "0.95rem" }}>Open dashboard</button>
+            </Link>
+          </div>
+        </section>
+
+        <footer style={{ width: "100%", maxWidth: 1280, margin: "6rem auto 0", padding: "2rem 0", borderTop: "1px solid rgba(255,255,255,0.08)", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "1rem", color: "rgba(255,255,255,0.45)", fontSize: "0.8rem" }}>
+          <span>© 2026 CV Studio. All rights reserved.</span>
+          <span>Built for modern job seekers.</span>
+        </footer>
       </main>
     </>
   );
