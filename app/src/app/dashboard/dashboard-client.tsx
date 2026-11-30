@@ -104,6 +104,40 @@ export default function DashboardClient({ user, cvs, coverLetters = [], document
         </Link>
 
         <div className="dashboard-nav-right">
+          <details style={{ position: "relative" }}>
+            <summary
+              className="btn-secondary btn-sm"
+              style={{ listStyle: "none", cursor: "pointer" }}
+            >
+              Tools
+            </summary>
+            <div
+              style={{
+                position: "absolute",
+                right: 0,
+                top: "110%",
+                minWidth: 160,
+                background: "rgba(11,11,16,0.98)",
+                border: "1px solid rgba(255,255,255,0.12)",
+                borderRadius: 8,
+                padding: "0.4rem",
+                display: "flex",
+                flexDirection: "column",
+                gap: "0.25rem",
+                zIndex: 30,
+              }}
+            >
+              <Link href="/dashboard/documents" style={{ textDecoration: "none" }}>
+                <button className="btn-secondary btn-sm" style={{ width: "100%" }}>Documents</button>
+              </Link>
+              <Link href="/dashboard/jobs" style={{ textDecoration: "none" }}>
+                <button className="btn-secondary btn-sm" style={{ width: "100%" }}>Job Tracker</button>
+              </Link>
+              <Link href="/dashboard/mcp" style={{ textDecoration: "none" }}>
+                <button className="btn-secondary btn-sm" style={{ width: "100%" }}>AI Keys</button>
+              </Link>
+            </div>
+          </details>
           <span className="dashboard-nav-email">{user.email}</span>
           <button className="btn-secondary btn-sm" onClick={handleSignOut}>
             Sign out
