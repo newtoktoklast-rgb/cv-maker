@@ -445,12 +445,26 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
             gap: "1.25rem",
           }}
         >
-          {filteredDocs.map((doc) => {
+          {filteredDocs.map((doc, index) => {
             const isImage = doc.fileType === "image";
             const categoryBadge = doc.category === "Custom" ? doc.customCategory || "Custom" : doc.category;
+const catLabel = categoryBadge;
+const prevCatLabel =
+  index > 0
+    ? filteredDocs[index - 1].category === "Custom"
+      ? filteredDocs[index - 1].customCategory || "Custom"
+      : filteredDocs[index - 1].category
+    : null;
+const showGroupHeading = selectedCategory === "ALL" && catLabel !== prevCatLabel;
 
             return (
-              <div key={doc._id} className="glass-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "1.25rem" }}>
+              <>
+              {showGroupHeading && (
+                  <h3 style={{ gridColumn: "1 / -1", fontSize: "1rem", fontWeight: 700, margin: "0.5rem 0 0.25rem", color: "var(--text-primary)" }}>
+                    {catLabel}
+                  </h3>
+                )}
+                <div key={doc._id} className="glass-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "1.25rem" }}>
                 <div>
                   {/* Category Tag & File Type */}
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.85rem" }}>
@@ -599,6 +613,7 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
                 </div>
 
               </div>
+              </>
             );
           })}
         </div>
