@@ -4,21 +4,32 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { uploadFileToCloudinary } from "@/lib/cloudinary";
 
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
+
 async function getUser() {
   const session = await auth.api.getSession({ headers: await headers() });
   return session?.user ?? null;
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+  const url = new URL(req.url);
+  const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), 200);
+  const offset = Math.max(Number(url.searchParams.get("offset")) || 0, 0);
+
   const db = await getDb();
-  const docs = await db
-    .collection("documents")
-    .find({ userId: user.id })
-    .sort({ createdAt: -1 })
-    .toArray();
+  const [docs, total] = await Promise.all([
+    db
+      .collection("documents")
+      .find({ userId: user.id })
+      .sort({ createdAt: -1 })
+      .skip(offset)
+      .limit(limit)
+      .toArray(),
+    db.collection("documents").countDocuments({ userId: user.id }),
+  ]);
 
   const mapped = docs.map((doc) => ({
     _id: doc._id.toString(),
@@ -36,8 +47,7 @@ export async function GET() {
     updatedAt: doc.updatedAt,
   }));
 
-
-  return NextResponse.json(mapped);
+  return NextResponse.json(mapped, { headers: { "X-Total-Count": String(total) } });
 }
 
 export async function POST(req: NextRequest) {
@@ -57,6 +67,14 @@ export async function POST(req: NextRequest) {
 
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
+
+    if (buffer.length > MAX_UPLOAD_BYTES) {
+      return NextResponse.json(
+        { error: `File too large. Maximum size is ${MAX_UPLOAD_BYTES / 1024 / 1024} MB.` },
+        { status: 413 }
+      );
+    }
+
     const mimeType = file.type || "application/octet-stream";
     const fileType = mimeType.startsWith("image/") ? "image" : "pdf";
 

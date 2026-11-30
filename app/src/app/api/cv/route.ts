@@ -9,19 +9,27 @@ async function getUser() {
   return session?.user ?? null;
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const user = await getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const db = await getDb();
-  const cvs = await db
-    .collection("cvs")
-    .find({ userId: user.id })
-    .sort({ updatedAt: -1 })
-    .toArray();
+  const url = new URL(req.url);
+  const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), 200);
+  const offset = Math.max(Number(url.searchParams.get("offset")) || 0, 0);
 
+  const db = await getDb();
+  const [cvs, total] = await Promise.all([
+    db
+      .collection("cvs")
+      .find({ userId: user.id })
+      .sort({ updatedAt: -1 })
+      .skip(offset)
+      .limit(limit)
+      .toArray(),
+    db.collection("cvs").countDocuments({ userId: user.id }),
+  ]);
   const mapped = cvs.map((cv) => ({ ...cv, _id: cv._id.toString() }));
-  return NextResponse.json(mapped);
+  return NextResponse.json(mapped, { headers: { "X-Total-Count": String(total) } });
 }
 
 export async function POST(req: NextRequest) {

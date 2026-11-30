@@ -67,6 +67,25 @@ export async function getDb(): Promise<Db> {
   return client.db();
 }
 
+/**
+ * Creates the indexes the app relies on. Safe to call repeatedly (createIndex is
+ * a no-op when the index already exists). Failures are logged and never thrown.
+ */
+export async function ensureIndexes(): Promise<void> {
+  try {
+    const db = await getDb();
+    await Promise.all([
+      db.collection("cvs").createIndex({ userId: 1, updatedAt: -1 }),
+      db.collection("cover_letters").createIndex({ userId: 1, updatedAt: -1 }),
+      db.collection("documents").createIndex({ userId: 1, createdAt: -1 }),
+      db.collection("user_api_keys").createIndex({ key: 1 }, { unique: true }),
+      db.collection("user_api_keys").createIndex({ userId: 1 }),
+    ]);
+  } catch (error) {
+    console.warn("[db] index creation skipped", error);
+  }
+}
+
 // Kick off the connection when the server boots. Failures are retried in the
 // background and must never crash the process (or the build).
 void ensureConnected().catch(() => {});
