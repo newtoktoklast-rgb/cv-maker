@@ -16,21 +16,68 @@ export default async function DocumentsPage() {
     .sort({ createdAt: -1 })
     .toArray();
 
-  const mappedDocuments = userDocuments.map((doc) => ({
-    _id: doc._id.toString(),
-    userId: doc.userId,
-    title: doc.title,
-    category: doc.category,
-    customCategory: doc.customCategory || "",
-    fileUrl: doc.fileUrl,
-    fileType: doc.fileType,
-    fileName: doc.fileName,
-    fileSize: doc.fileSize,
-    publicId: doc.publicId || "",
-    rotation: doc.rotation || 0,
-    createdAt: doc.createdAt,
-    updatedAt: doc.updatedAt,
-  }));
+  const mappedDocuments = userDocuments.map((doc) => {
+    const title = (doc.title || "").toLowerCase();
+    let category = doc.category;
+    let customCategory = doc.customCategory || "";
+
+    if (title.includes("cover letter")) {
+      category = "Cover Letter";
+      customCategory = "";
+    } else if (title.includes("resume") || title.includes("cv")) {
+      category = "CV";
+      customCategory = "";
+    } else if (title.includes("grade 8")) {
+      category = "Grade8";
+      customCategory = "";
+    } else if (title.includes("grade 10")) {
+      category = "Grade10";
+      customCategory = "";
+    } else if (title.includes("grade 12")) {
+      category = "Grade12";
+      customCategory = "";
+    } else if (
+      title.includes("bachelor") ||
+      title.includes("degree") ||
+      title.includes("diploma") ||
+      title.includes("transcript") ||
+      title.includes("university") ||
+      title.includes("medium of instruction") ||
+      title.includes("exit exam")
+    ) {
+      category = "University Certificate";
+      customCategory = "";
+    } else if (title.includes("portfolio") || title.includes("software engineering evidence")) {
+      category = "Custom";
+      customCategory = customCategory || "Portfolio";
+    } else {
+      category = "Custom";
+      customCategory = customCategory || doc.category || "Other";
+    }
+
+    // Fallback for any unexpected category value
+    const validCategories = ["CV", "Cover Letter", "Grade8", "Grade10", "Grade12", "University Certificate", "Custom"];
+    if (!validCategories.includes(category)) {
+      category = "Custom";
+      customCategory = customCategory || doc.category || "Other";
+    }
+
+    return {
+      _id: doc._id.toString(),
+      userId: doc.userId,
+      title: doc.title,
+      category,
+      customCategory,
+      fileUrl: doc.fileUrl,
+      fileType: doc.fileType,
+      fileName: doc.fileName,
+      fileSize: doc.fileSize,
+      publicId: doc.publicId || "",
+      rotation: doc.rotation || 0,
+      createdAt: doc.createdAt,
+      updatedAt: doc.updatedAt,
+    };
+  });
 
   return (
     <div className="dashboard-layout">
