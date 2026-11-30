@@ -212,10 +212,10 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
       >
         <div>
           <h2 style={{ fontSize: "1.35rem", fontWeight: 700, margin: 0, color: "var(--text-primary)" }}>
-            Educational & Reference Documents
+            Documents
           </h2>
           <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginTop: "0.25rem" }}>
-            Store multiple files, pages, and photos for Grade 8, Grade 10, Grade 12, University, and custom stores.
+            Upload and organize your files.
           </p>
         </div>
 
