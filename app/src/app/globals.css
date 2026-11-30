@@ -1759,7 +1759,7 @@ input, select, textarea {
   margin-bottom: 4px;
   padding-bottom: 2px;
   border-bottom: 1px solid #334155;
-  color: #f59e0b;
+  color: #6366f1;
 }
 
 .cv-modern-contact-item {
@@ -1778,7 +1778,7 @@ input, select, textarea {
   height: 6px;
   flex-shrink: 0;
   margin-top: 0.5px;
-  color: #f59e0b;
+  color: #6366f1;
 }
 
 .cv-modern-skills {
@@ -1802,7 +1802,7 @@ input, select, textarea {
 
 .cv-modern-skill-fill {
   height: 100%;
-  background: #f59e0b;
+  background: #6366f1;
   border-radius: 2px;
 }
 
