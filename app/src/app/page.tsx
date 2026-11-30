@@ -145,18 +145,40 @@ export default async function HomePage() {
               position: "relative",
               width: "100%",
               maxWidth: 560,
+              height: 360,
               margin: "0 auto",
-              borderRadius: 22,
-              border: "1px solid rgba(255,255,255,0.08)",
-              background: "rgba(255,255,255,0.04)",
-              padding: "0.625rem",
-              backdropFilter: "blur(12px)",
-              boxShadow: "0 24px 80px rgba(0,0,0,0.35)",
-              overflow: "hidden",
+              overflow: "visible",
             }}
           >
-            <div className="landing-cv-preview" style={{ transform: "scale(0.42)", transformOrigin: "top left", width: 794, height: 520, pointerEvents: "none" }}>
-              <CVPreview data={{ ...dummyCVData, userId: "" }} />
+            <div style={{ position: "relative", width: "100%", maxWidth: 560, height: 520, margin: "0 auto" }}>
+              {[
+                { id: "classic", rotate: -6, x: 40, y: 0, z: 1 },
+                { id: "executive", rotate: -2, x: 20, y: 24, z: 2 },
+                { id: "modern", rotate: 0, x: 0, y: 48, z: 3 },
+              ].map((card) => (
+                <div
+                  key={card.id}
+                  style={{
+                    position: "absolute",
+                    left: card.x,
+                    top: card.y,
+                    zIndex: card.z,
+                    width: 794,
+                    height: 520,
+                    transform: `rotate(${card.rotate}deg) scale(0.42)`,
+                    transformOrigin: "top left",
+                    borderRadius: 16,
+                    overflow: "hidden",
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
+                    background: "rgba(255,255,255,0.02)",
+                    pointerEvents: "none",
+                  }}
+                  className="landing-cv-preview"
+                >
+                  <CVPreview data={{ ...dummyCVData, userId: "", templateId: card.id as TemplateId }} />
+                </div>
+              ))}
             </div>
           </div>
         </div>
