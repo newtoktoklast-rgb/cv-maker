@@ -136,6 +136,9 @@ export default function DashboardClient({ user, cvs, coverLetters = [], document
               <Link href="/dashboard/mcp" style={{ textDecoration: "none" }}>
                 <button className="btn-secondary btn-sm" style={{ width: "100%" }}>AI Keys</button>
               </Link>
+              <Link href="/dashboard/settings" style={{ textDecoration: "none" }}>
+                <button className="btn-secondary btn-sm" style={{ width: "100%" }}>Settings</button>
+              </Link>
             </div>
           </details>
           <span className="dashboard-nav-email">{user.email}</span>

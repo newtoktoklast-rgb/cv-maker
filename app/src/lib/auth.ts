@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
+import { emailOTP } from "better-auth/plugins";
 import client from "./db";
 
 export const auth = betterAuth({
@@ -21,5 +22,12 @@ export const auth = betterAuth({
       requireLocalEmailVerified: false,
     },
   },
-  plugins: [nextCookies()],
+  plugins: [
+    emailOTP({
+      async sendVerificationOTP({ email, otp, type }) {
+        console.log(`[email-otp] ${type} code for ${email}: ${otp}`);
+      },
+    }),
+    nextCookies(),
+  ],
 });
