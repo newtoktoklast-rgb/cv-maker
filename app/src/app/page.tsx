@@ -239,8 +239,9 @@ export default async function HomePage() {
               100% { opacity: 1; transform: scale(1); }
             }
             .mcp-anim { animation: mcp-float 3s ease-in-out infinite; }
-            .mcp-doc { animation: mcp-slide 2.4s ease-in-out infinite; }
-            .mcp-merged { animation: mcp-appear 2.4s ease-in-out infinite; animation-delay: 1.2s; }
+            .mcp-doc { animation: mcp-slide 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+            .mcp-merged { animation: mcp-appear 2.4s ease-in-out infinite; animation-delay: 1.2s; transform-box: fill-box; transform-origin: center; }
+            .mcp-anim { animation: mcp-float 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
           `}</style>
           <div style={{ marginTop: "2rem", borderRadius: 20, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", padding: "2rem", overflow: "hidden" }}>
             <svg viewBox="0 0 900 220" style={{ width: "100%", height: "auto" }}>
