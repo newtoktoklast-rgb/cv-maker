@@ -3,7 +3,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import CVPreview from "@/components/CVPreview";
-import { dummyCVData } from "@/lib/types";
+import { dummyCVData, type TemplateId } from "@/lib/types";
 
 export default async function HomePage() {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -184,6 +184,55 @@ export default async function HomePage() {
               >
                 <h3 style={{ margin: 0, fontSize: "1.125rem", fontWeight: 600, color: "#fff" }}>{f.title}</h3>
                 <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", lineHeight: 1.6, color: "rgba(255,255,255,0.6)", margin: 0 }}>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section style={{ width: "100%", maxWidth: 1280, margin: "6rem auto 0" }}>
+          <p style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.22em", color: "rgba(255,255,255,0.45)", margin: 0 }}>Templates</p>
+          <h2 style={{ marginTop: "0.75rem", fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 700, letterSpacing: "-0.03em", color: "#fff", maxWidth: 720 }}>
+            Pick a template, make it yours.
+          </h2>
+          <div style={{ marginTop: "2rem", display: "grid", gap: "1.25rem", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+            {[
+              { id: "modern", name: "Swiss Modernist", desc: "Asymmetric grid with skill bars. Ideal for engineers and designers." },
+              { id: "classic", name: "Editorial Monograph", desc: "Literary serif typography with refined margins. For executives and academics." },
+              { id: "executive", name: "Executive Minimalist", desc: "Dual-column structure with structured skill chips. Built for leadership roles." },
+              { id: "minimalist", name: "Clean Minimal", desc: "Whitespace-first layout that lets content breathe." },
+              { id: "creative", name: "Creative Accent", desc: "Bold color accents for portfolios and creative roles." },
+              { id: "technical", name: "Technical", desc: "Monospace details for developers and data roles." },
+            ].map((t) => (
+              <div
+                key={t.id}
+                style={{
+                  borderRadius: 16,
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "rgba(255,255,255,0.03)",
+                  padding: "1rem",
+                  overflow: "hidden",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.75rem" }}>
+                  <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 600, color: "#fff" }}>{t.name}</h3>
+                  <span style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", textTransform: "uppercase", letterSpacing: "0.18em" }}>{t.id}</span>
+                </div>
+                <div
+                  style={{
+                    position: "relative",
+                    height: 260,
+                    borderRadius: 12,
+                    border: "1px solid rgba(255,255,255,0.06)",
+                    background: "rgba(0,0,0,0.25)",
+                    overflow: "hidden",
+                    marginBottom: "0.75rem",
+                  }}
+                >
+                  <div className="landing-cv-preview" style={{ transform: "scale(0.24)", transformOrigin: "top left", width: 794, height: 420, pointerEvents: "none" }}>
+                    <CVPreview data={{ ...dummyCVData, userId: "", templateId: t.id as TemplateId }} />
+                  </div>
+                </div>
+                <p style={{ margin: 0, fontSize: "0.82rem", lineHeight: 1.5, color: "rgba(255,255,255,0.6)" }}>{t.desc}</p>
               </div>
             ))}
           </div>
