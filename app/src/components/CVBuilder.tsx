@@ -15,6 +15,7 @@ import {
 } from "@/lib/types";
 import TemplateSelector from "@/components/templates/TemplateSelector";
 import CVPreview from "@/components/CVPreview";
+import AtsScoreCard from "@/components/ats/AtsScoreCard";
 import ApiKeyModal from "@/components/ApiKeyModal";
 import { getStoredApiKey } from "@/lib/gemini-client";
 import { captureHtmlToPdfBase64 } from "@/lib/pdfCapture";
@@ -946,6 +947,7 @@ export default function CVBuilder({
                 onSelect={(id) => setFormData((prev) => ({ ...prev, templateId: id }))}
               />
             </div>
+            <AtsScoreCard cv={{ ...formData, userId: "" }} />
           )}
 
           {/* Navigation */}
@@ -973,6 +975,15 @@ export default function CVBuilder({
                 >
                   {saving ? <span className="spinner" /> : <IconSparkles size={16} />}
                   {saving ? "Creating PDF..." : "Save & Open in PDF Merger Studio"}
+              </button>
+              <button
+                className="btn-secondary builder-nav-btn"
+                onClick={() => window.print()}
+                type="button"
+                title="Print or save this CV as a PDF using your browser"
+                style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+              >
+                Print / Save as PDF
                 </button>
               </div>
             )}

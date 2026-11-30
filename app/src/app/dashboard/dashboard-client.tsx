@@ -133,6 +133,9 @@ export default function DashboardClient({ user, cvs, coverLetters = [], document
               {creatingSample ? <span className="spinner" /> : null}
               {creatingSample ? "Creating…" : "Sample CV"}
             </button>
+            <Link href="/dashboard/jobs">
+              <button className="btn-secondary btn-sm">Job Tracker</button>
+            </Link>
             <Link href="/dashboard/cover-letter/create">
               <button className="btn-secondary btn-sm">New Cover Letter</button>
             </Link>

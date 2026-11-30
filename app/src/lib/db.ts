@@ -78,6 +78,8 @@ export async function ensureIndexes(): Promise<void> {
       db.collection("cvs").createIndex({ userId: 1, updatedAt: -1 }),
       db.collection("cover_letters").createIndex({ userId: 1, updatedAt: -1 }),
       db.collection("documents").createIndex({ userId: 1, createdAt: -1 }),
+      db.collection("job_applications").createIndex({ userId: 1, updatedAt: -1 }),
+      db.collection("job_applications").createIndex({ userId: 1, status: 1 }),
       db.collection("user_api_keys").createIndex({ key: 1 }, { unique: true }),
       db.collection("user_api_keys").createIndex({ userId: 1 }),
     ]);

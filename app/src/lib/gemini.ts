@@ -1,8 +1,8 @@
 import { CVData, CoverLetterDetails } from "./types";
 
-const DEFAULT_GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.7-flash";
+export const DEFAULT_GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.7-flash";
 
-function getApiKey(customKey?: string): string {
+export function getApiKey(customKey?: string): string {
   const key = customKey?.trim() || process.env.GEMINI_API_KEY?.trim();
   if (!key) {
     throw new Error(
