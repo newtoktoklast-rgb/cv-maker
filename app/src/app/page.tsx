@@ -2,26 +2,12 @@ import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import CVPreview from "@/components/CVPreview";
+import { dummyCVData } from "@/lib/types";
 
 export default async function HomePage() {
   const session = await auth.api.getSession({ headers: await headers() });
   if (session) redirect("/dashboard");
-
-  const codeLines = [
-    "const cv = await fetch('/api/cv', {",
-    "  method: 'POST',",
-    "  headers: { 'content-type': 'application/json' },",
-    "  body: JSON.stringify({",
-    "    templateId: 'modern',",
-    "    personalInfo: { fullName: 'Ada Lovelace' },",
-    "  }),",
-    "});",
-    "",
-    "const result = await cv.json();",
-    "if (!result._id) throw new Error('Save failed');",
-    "",
-    "return result;",
-  ];
 
   return (
     <>
@@ -162,54 +148,11 @@ export default async function HomePage() {
               padding: "0.625rem",
               backdropFilter: "blur(12px)",
               boxShadow: "0 24px 80px rgba(0,0,0,0.35)",
+              overflow: "hidden",
             }}
           >
-            <div
-              style={{
-                borderRadius: 18,
-                border: "1px solid rgba(255,255,255,0.08)",
-                background: "rgba(11,11,16,0.95)",
-                overflow: "hidden",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.75rem 1rem", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                <div>
-                  <p style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.22em", color: "rgba(255,255,255,0.45)", margin: 0 }}>frontend</p>
-                  <h3 style={{ margin: "0.5rem 0 0", fontSize: "1.125rem", fontWeight: 600, color: "#fff" }}>Build from your app</h3>
-                </div>
-                <div style={{ display: "flex", gap: 6 }}>
-                  <span style={{ width: 10, height: 10, borderRadius: 9999, background: "rgba(52,211,153,0.8)" }} />
-                  <span style={{ width: 10, height: 10, borderRadius: 9999, background: "rgba(251,191,36,0.7)" }} />
-                  <span style={{ width: 10, height: 10, borderRadius: 9999, background: "rgba(99,102,241,0.75)" }} />
-                </div>
-              </div>
-              <div style={{ padding: "0.75rem 1rem", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    borderRadius: 9999,
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    background: "rgba(255,255,255,0.03)",
-                    padding: "4px 12px",
-                    fontSize: 12,
-                    color: "rgba(255,255,255,0.55)",
-                  }}
-                >
-                  app/create-cv.ts
-                </span>
-              </div>
-              <div style={{ padding: "1rem", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 12, lineHeight: 1.6, color: "rgba(255,255,255,0.9)" }}>
-                {codeLines.map((line, idx) => (
-                  <div key={idx} style={{ display: "flex", gap: "1rem" }}>
-                    <span style={{ width: 20, textAlign: "right", color: "rgba(255,255,255,0.2)" }}>{line ? idx + 1 : ""}</span>
-                    <span style={{ whiteSpace: "pre-wrap" }}>{line || " "}</span>
-                  </div>
-                ))}
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", borderTop: "1px solid rgba(255,255,255,0.06)", padding: "1rem" }}>
-                <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.7)", margin: 0 }}>Save one CV and normalize the response in your own UI.</p>
-              </div>
+            <div style={{ transform: "scale(0.42)", transformOrigin: "top left", width: 794, height: 520, pointerEvents: "none" }}>
+              <CVPreview data={{ ...dummyCVData, userId: "" }} />
             </div>
           </div>
         </div>
