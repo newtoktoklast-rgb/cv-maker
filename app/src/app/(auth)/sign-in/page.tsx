@@ -38,10 +38,8 @@ export default function SignInPage() {
   return (
     <div className="glass-card auth-card">
       <div className="auth-logo">
-        <div className="auth-logo-icon">
-          <svg viewBox="0 0 24 24">
-            <path fill="white" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z"/>
-          </svg>
+        <div className="auth-logo-icon" style={{ background: "#030303", padding: 6 }}>
+          <img src="/cvmaker_white_line_logo.svg" alt="CV Studio" style={{ width: "100%", height: "100%" }} />
         </div>
         <span className="auth-logo-text">CV Studio</span>
       </div>

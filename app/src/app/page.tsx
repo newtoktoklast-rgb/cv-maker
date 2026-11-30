@@ -26,10 +26,8 @@ export default async function HomePage() {
 
       <nav className="landing-nav">
         <div className="landing-nav-brand">
-          <div className="auth-logo-icon" style={{ width: 28, height: 28, borderRadius: 6, background: "#ffffff" }}>
-            <svg viewBox="0 0 24 24" style={{ width: 14, height: 14 }}>
-              <path fill="#030303" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z" />
-            </svg>
+          <div className="auth-logo-icon" style={{ width: 36, height: 36, borderRadius: 6, background: "#030303", padding: 4 }}>
+            <img src="/cvmaker_white_line_logo.svg" alt="CV Studio" style={{ width: "100%", height: "100%" }} />
           </div>
           <span style={{ fontWeight: 700, letterSpacing: "-0.02em", fontSize: "1rem", color: "var(--text-primary)" }}>
             CV Studio
