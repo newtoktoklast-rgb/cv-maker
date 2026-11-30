@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { UserDocument } from "@/lib/types";
+import LogoProgressOverlay from "@/components/LogoProgressOverlay";
 
 interface CVSummary {
   _id: string;
@@ -27,6 +28,7 @@ export default function DocumentMergerModal({ cvs, coverLetters, documents, onCl
   const [selectedLetterId, setSelectedLetterId] = useState<string>(coverLetters[0]?._id || "");
   const [selectedDocIds, setSelectedDocIds] = useState<string[]>(documents.map((d) => d._id));
   const [isMerging, setIsMerging] = useState(false);
+  const [mergeProgress, setMergeProgress] = useState(0);
   const [errorMsg, setErrorMsg] = useState("");
 
   const toggleDocSelection = (id: string) => {
@@ -50,6 +52,7 @@ export default function DocumentMergerModal({ cvs, coverLetters, documents, onCl
     }
 
     setIsMerging(true);
+    setMergeProgress(15);
     setErrorMsg("");
 
     try {
@@ -62,6 +65,7 @@ export default function DocumentMergerModal({ cvs, coverLetters, documents, onCl
           documentIds: selectedDocIds,
         }),
       });
+      setMergeProgress(70);
 
       if (!res.ok) {
         const err = await res.json();
@@ -69,6 +73,7 @@ export default function DocumentMergerModal({ cvs, coverLetters, documents, onCl
       }
 
       const blob = await res.blob();
+      setMergeProgress(95);
       const downloadUrl = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = downloadUrl;
@@ -77,12 +82,14 @@ export default function DocumentMergerModal({ cvs, coverLetters, documents, onCl
       link.click();
       link.remove();
       window.URL.revokeObjectURL(downloadUrl);
+      setMergeProgress(100);
 
       onClose();
     } catch (err: any) {
       setErrorMsg(err.message || "Failed to generate merged PDF.");
     } finally {
       setIsMerging(false);
+      setMergeProgress(0);
     }
   };
 
@@ -316,7 +323,7 @@ export default function DocumentMergerModal({ cvs, coverLetters, documents, onCl
                           {categoryBadge}
                         </span>
                       </div>
-                      <div style={{ fontSize: "0.76rem", color: "var(--text-tertiary)" }}>
+                      <div style={{ fontSize: "0.76rem", color: "var(--text-tertiary)", overflowWrap: "anywhere", wordBreak: "break-word" }}>
                         {doc.fileName} • {doc.fileType.toUpperCase()}
                       </div>
                     </div>
@@ -343,6 +350,7 @@ export default function DocumentMergerModal({ cvs, coverLetters, documents, onCl
           </button>
         </div>
       </div>
+      <LogoProgressOverlay open={isMerging} label="Preparing merged PDF" percent={mergeProgress} />
     </div>
   );
 }

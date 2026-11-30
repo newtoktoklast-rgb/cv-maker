@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { UserDocument } from "@/lib/types";
+import LogoProgressOverlay from "@/components/LogoProgressOverlay";
 import {
   IconEye,
   IconDownload,
@@ -65,6 +66,8 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
   const [orderedItems, setOrderedItems] = useState<OrderedSequenceItem[]>([]);
   const [isMerging, setIsMerging] = useState(false);
   const [isPreviewing, setIsPreviewing] = useState(false);
+  const [actionProgress, setActionProgress] = useState(0);
+  const [actionLabel, setActionLabel] = useState("Preparing PDF");
   const [errorMsg, setErrorMsg] = useState("");
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
@@ -283,6 +286,8 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
     }
 
     setIsMerging(true);
+    setActionLabel("Preparing merged PDF");
+    setActionProgress(15);
     setErrorMsg("");
 
     try {
@@ -301,6 +306,7 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
           documentIds: selectedDocIds,
         }),
       });
+      setActionProgress(70);
 
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -308,6 +314,7 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
       }
 
       const blob = await res.blob();
+      setActionProgress(95);
       const downloadUrl = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = downloadUrl;
@@ -316,10 +323,12 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
       link.click();
       link.remove();
       setTimeout(() => window.URL.revokeObjectURL(downloadUrl), 5000);
+      setActionProgress(100);
     } catch (err: any) {
       setErrorMsg(err.message || "Failed to generate merged PDF.");
     } finally {
       setIsMerging(false);
+      setActionProgress(0);
     }
   };
 
@@ -330,6 +339,8 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
     }
 
     setIsPreviewing(true);
+    setActionLabel("Preparing preview");
+    setActionProgress(15);
     setErrorMsg("");
 
     try {
@@ -348,6 +359,7 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
           documentIds: selectedDocIds,
         }),
       });
+      setActionProgress(70);
 
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -355,14 +367,17 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
       }
 
       const blob = await res.blob();
+      setActionProgress(95);
       const pdfBlob = new Blob([blob], { type: "application/pdf" });
       const pdfBlobUrl = window.URL.createObjectURL(pdfBlob);
       setPreviewPdfUrl(pdfBlobUrl);
       setShowPreviewModal(true);
+      setActionProgress(100);
     } catch (err: any) {
       setErrorMsg(err.message || "Failed to generate merged PDF preview.");
     } finally {
       setIsPreviewing(false);
+      setActionProgress(0);
     }
   };
 
@@ -617,7 +632,7 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
                                     </span>
                                   )}
                                 </div>
-                                <div style={{ fontSize: "0.72rem", color: "var(--text-tertiary)" }}>
+                                <div style={{ fontSize: "0.72rem", color: "var(--text-tertiary)", overflowWrap: "anywhere", wordBreak: "break-word" }}>
                                   {doc.fileName} • {doc.fileType.toUpperCase()}
                                 </div>
                               </div>
@@ -943,7 +958,7 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
                 <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: 0, color: "var(--text-primary)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <IconFile size={17} /> {previewSingleDoc.title}
                 </h3>
-                <span style={{ fontSize: "0.8rem", color: "var(--text-tertiary)" }}>
+                <span style={{ fontSize: "0.8rem", color: "var(--text-tertiary)", overflowWrap: "anywhere", wordBreak: "break-word" }}>
                   {previewSingleDoc.customCategory || previewSingleDoc.category} Store • {previewSingleDoc.fileName}
                 </span>
               </div>
@@ -1022,6 +1037,7 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
           </div>
         </div>
       )}
+      <LogoProgressOverlay open={isMerging || isPreviewing} label={actionLabel} percent={actionProgress} />
     </div>
   );
 }

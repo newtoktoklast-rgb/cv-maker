@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { UserDocument, DocCategory } from "@/lib/types";
+import LogoProgressOverlay from "@/components/LogoProgressOverlay";
 import {
   IconFile,
   IconMail,
@@ -41,6 +42,10 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
   const [page, setPage] = useState(1);
   const pageSize = 9;
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState(0);
+  const [downloadLabel, setDownloadLabel] = useState("Downloading file");
   const [showModal, setShowModal] = useState(false);
   const [showAddCatModal, setShowAddCatModal] = useState(false);
   const [newCatInput, setNewCatInput] = useState("");
@@ -100,6 +105,33 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
     setShowAddCatModal(false);
   };
 
+  const uploadFileWithProgress = (formData: FormData, index: number, total: number) =>
+    new Promise<UserDocument>((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", "/api/documents");
+      xhr.upload.onprogress = (e) => {
+        if (!e.lengthComputable) return;
+        const fileFraction = e.loaded / e.total;
+        const overall = ((index + fileFraction) / total) * 100;
+        setUploadProgress(overall);
+      };
+      xhr.onload = () => {
+        try {
+          const data = JSON.parse(xhr.responseText || "{}");
+          if (xhr.status >= 200 && xhr.status < 300) {
+            setUploadProgress(((index + 1) / total) * 100);
+            resolve(data as UserDocument);
+          } else {
+            reject(new Error(data.error || "Upload failed"));
+          }
+        } catch {
+          reject(new Error("Upload failed"));
+        }
+      };
+      xhr.onerror = () => reject(new Error("Network error during upload"));
+      xhr.send(formData);
+    });
+
   const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (files.length === 0) {
@@ -117,6 +149,7 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
     }
 
     setIsUploading(true);
+    setUploadProgress(0);
     setErrorMsg("");
 
     try {
@@ -133,23 +166,12 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
         formData.append("category", finalCategory);
         formData.append("customCategory", finalCustomCategory);
 
-        const res = await fetch("/api/documents", {
-          method: "POST",
-          body: formData,
-        });
-
-        if (!res.ok) {
-          const err = await res.json();
-          throw new Error(err.error || `Failed to upload file ${file.name}`);
-        }
-
-        const newDoc = await res.json();
+        const newDoc = await uploadFileWithProgress(formData, i, files.length);
         uploadedDocs.push(newDoc);
       }
 
       setDocuments((prev) => [...uploadedDocs, ...prev]);
 
-      // Add custom category to list if new
       if (finalCustomCategory && !customCategories.includes(finalCustomCategory)) {
         setCustomCategories((prev) => [...prev, finalCustomCategory]);
       }
@@ -162,9 +184,67 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
       setErrorMsg(err.message || "An unexpected error occurred during upload.");
     } finally {
       setIsUploading(false);
+      setUploadProgress(0);
     }
   };
 
+
+  const handleDownload = async (doc: UserDocument) => {
+    setIsDownloading(true);
+    setDownloadProgress(0);
+    setDownloadLabel(`Downloading ${doc.fileName || doc.title}`);
+    try {
+      const res = await fetch(doc.fileUrl);
+      if (!res.ok) throw new Error("Download failed");
+      const contentLength = res.headers.get("content-length");
+      const total = contentLength ? parseInt(contentLength, 10) : 0;
+
+      if (!res.body || !total) {
+        const blob = await res.blob();
+        setDownloadProgress(100);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = doc.fileName || "document";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        return;
+      }
+
+      const reader = res.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let received = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          chunks.push(value);
+          received += value.length;
+          setDownloadProgress((received / total) * 100);
+        }
+      }
+      const blob = new Blob(chunks as BlobPart[]);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = doc.fileName || "document";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setDownloadProgress(100);
+    } catch (err) {
+      console.error("Download failed:", err);
+      window.open(doc.fileUrl, "_blank", "noopener,noreferrer");
+    } finally {
+      setTimeout(() => {
+        setIsDownloading(false);
+        setDownloadProgress(0);
+      }, 350);
+    }
+  };
 
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this document?")) return;
@@ -474,11 +554,11 @@ const showGroupHeading = false;
                   </div>
 
                   {/* Document Title */}
-                  <h4 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--text-primary)", marginBottom: "0.35rem", wordBreak: "break-word" }}>
+                  <h4 style={{ fontSize: "1rem", fontWeight: 600, color: "var(--text-primary)", marginBottom: "0.35rem", wordBreak: "break-word", overflowWrap: "anywhere" }}>
                     {doc.title}
                   </h4>
 
-                  <p style={{ fontSize: "0.78rem", color: "var(--text-tertiary)", marginBottom: "1rem" }}>
+                  <p style={{ fontSize: "0.78rem", color: "var(--text-tertiary)", marginBottom: "1rem", overflowWrap: "anywhere", wordBreak: "break-word" }}>
                     {doc.fileName} • {(doc.fileSize / 1024).toFixed(1)} KB
                   </p>
 
@@ -573,17 +653,14 @@ const showGroupHeading = false;
                     <IconEye size={13} />
                     <span>Preview</span>
                   </button>
-                  <a
-                    href={doc.fileUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    download={doc.fileName}
-                    style={{ textDecoration: "none" }}
+                  <button
+                    className="btn-secondary"
+                    onClick={() => handleDownload(doc)}
+                    style={{ padding: "0.45rem 0.75rem", fontSize: "0.8rem", display: "flex", alignItems: "center", justifyContent: "center" }}
+                    title="Download file"
                   >
-                    <button className="btn-secondary" style={{ padding: "0.45rem 0.75rem", fontSize: "0.8rem", display: "flex", alignItems: "center", justifyContent: "center" }} title="Download file">
-                      <IconDownload size={14} />
-                    </button>
-                  </a>
+                    <IconDownload size={14} />
+                  </button>
                   <button
                     className="btn-danger"
                     onClick={() => handleDelete(doc._id)}
@@ -852,7 +929,7 @@ const showGroupHeading = false;
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", flexWrap: "wrap", gap: "0.5rem" }}>
               <div>
                 <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: 0, color: "var(--text-primary)" }}>{previewDoc.title}</h3>
-                <span style={{ fontSize: "0.78rem", color: "var(--text-tertiary)" }}>
+                <span style={{ fontSize: "0.78rem", color: "var(--text-tertiary)", overflowWrap: "anywhere", wordBreak: "break-word" }}>
                   {previewDoc.category === "Custom" ? previewDoc.customCategory : previewDoc.category} • {previewDoc.fileName}
                 </span>
               </div>
@@ -950,6 +1027,11 @@ const showGroupHeading = false;
         </div>
       )}
 
+      <LogoProgressOverlay
+        open={isUploading || isDownloading}
+        label={isUploading ? "Uploading documents" : downloadLabel}
+        percent={isUploading ? uploadProgress : downloadProgress}
+      />
     </div>
   );
 }
