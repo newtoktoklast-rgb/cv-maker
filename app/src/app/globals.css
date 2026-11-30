@@ -308,10 +308,10 @@ input, select, textarea {
 .btn-primary {
   width: 100%;
   padding: 0.6rem 1.25rem;
-  background: #18181b;
-  border: 1px solid #18181b;
+  background: #ffffff;
+  border: 1px solid #ffffff;
   border-radius: var(--radius-sm);
-  color: #ffffff;
+  color: #030303;
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 500;
@@ -327,7 +327,7 @@ input, select, textarea {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #27272a;
+  background: #e5e5e5;
   transform: translateY(-1px);
   box-shadow: var(--shadow-hover);
 }
@@ -345,10 +345,10 @@ input, select, textarea {
 .btn-secondary {
   width: 100%;
   padding: 0.6rem 1.25rem;
-  background: #ffffff;
-  border: 1px solid var(--border-default);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-sm);
-  color: var(--text-primary);
+  color: #ffffff;
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 500;
