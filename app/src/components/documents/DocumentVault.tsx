@@ -244,141 +244,42 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
       </div>
 
 
-      {/* Category Pills & Plus Sign Button */}
+      {/* Category selector */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
-          gap: "0.5rem",
-          overflowX: "auto",
-          paddingBottom: "0.75rem",
+          gap: "0.75rem",
           marginBottom: "1.5rem",
-          borderBottom: "1px solid var(--border-default)",
+          flexWrap: "wrap",
         }}
       >
-        {/* All Documents */}
-        <button
-          onClick={() => setSelectedCategory("ALL")}
-          className={`builder-step ${selectedCategory === "ALL" ? "builder-step-active" : ""}`}
-          style={{
-            borderRadius: "var(--radius-pill)",
-            padding: "0.45rem 1.1rem",
-            fontSize: "0.84rem",
-            whiteSpace: "nowrap",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.45rem",
-          }}
+        <select
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          className="form-input"
+          style={{ width: "auto", minWidth: 200 }}
         >
-          <IconFolder size={15} />
-          <span>All Documents</span>
-          <span
-            style={{
-              background: "var(--bg-secondary)",
-              padding: "0.1rem 0.45rem",
-              borderRadius: "var(--radius-pill)",
-              fontSize: "0.75rem",
-            }}
-          >
-            {documents.length}
-          </span>
-        </button>
-
-        {/* Builtin Categories */}
-        {BUILTIN_CATEGORIES.map((cat) => {
-          const count = documents.filter((d) => d.category === cat.id).length;
-          const isActive = selectedCategory === cat.id;
-          const IconComp = cat.icon;
-          return (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`builder-step ${isActive ? "builder-step-active" : ""}`}
-              style={{
-                borderRadius: "var(--radius-pill)",
-                padding: "0.45rem 1.1rem",
-                fontSize: "0.84rem",
-                whiteSpace: "nowrap",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.45rem",
-              }}
-            >
-              <IconComp size={15} />
-              <span>{cat.label}</span>
-              <span
-                style={{
-                  background: "var(--bg-secondary)",
-                  padding: "0.1rem 0.45rem",
-                  borderRadius: "var(--radius-pill)",
-                  fontSize: "0.75rem",
-                }}
-              >
-                {count}
-              </span>
-            </button>
-          );
-        })}
-
-        {/* Custom Categories */}
-        {customCategories.map((cName) => {
-          const count = documents.filter(
-            (d) => d.category === "Custom" && d.customCategory === cName
-          ).length;
-          const isActive = selectedCategory === cName;
-          return (
-            <button
-              key={cName}
-              onClick={() => setSelectedCategory(cName)}
-              className={`builder-step ${isActive ? "builder-step-active" : ""}`}
-              style={{
-                borderRadius: "var(--radius-pill)",
-                padding: "0.45rem 1.1rem",
-                fontSize: "0.84rem",
-                whiteSpace: "nowrap",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.45rem",
-              }}
-            >
-              <IconStar size={14} />
-              <span>{cName}</span>
-              <span
-                style={{
-                  background: "var(--bg-secondary)",
-                  padding: "0.1rem 0.45rem",
-                  borderRadius: "var(--radius-pill)",
-                  fontSize: "0.75rem",
-                }}
-              >
-                {count}
-              </span>
-            </button>
-          );
-        })}
-
-        {/* Plus Button to add a new category with custom name */}
+          <option value="ALL">All Documents ({documents.length})</option>
+          {BUILTIN_CATEGORIES.map((cat) => (
+            <option key={cat.id} value={cat.id}>
+              {cat.label} ({documents.filter((d) => d.category === cat.id).length})
+            </option>
+          ))}
+          {customCategories.map((cName) => (
+            <option key={cName} value={cName}>
+              {cName} ({documents.filter((d) => d.category === "Custom" && d.customCategory === cName).length})
+            </option>
+          ))}
+        </select>
         <button
           type="button"
           onClick={() => setShowAddCatModal(true)}
-          style={{
-            borderRadius: "var(--radius-pill)",
-            padding: "0.45rem 1rem",
-            fontSize: "0.84rem",
-            background: "var(--bg-secondary)",
-            border: "1px dashed var(--border-default)",
-            color: "var(--text-secondary)",
-            fontWeight: 600,
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            gap: "0.35rem",
-            whiteSpace: "nowrap",
-          }}
+          className="btn-secondary"
+          style={{ width: "auto", padding: "0.45rem 1rem", fontSize: "0.84rem" }}
           title="Add new category store"
         >
-          <IconPlus size={14} />
-          <span>Add Custom Category</span>
+          + Add Category
         </button>
       </div>
 
