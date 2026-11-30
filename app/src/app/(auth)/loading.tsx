@@ -18,32 +18,11 @@ export default function Loading() {
   );
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 9999,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#030303",
-      }}
-    >
+    <div style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "#030303" }}>
       <style>{`
-        @keyframes cv-logo-draw {
-          0% { stroke-dashoffset: 1000; opacity: 0.2; }
-          100% { stroke-dashoffset: 0; opacity: 1; }
-        }
-        .cv-loading-logo {
-          width: 160px;
-          height: 160px;
-        }
-        .cv-loading-logo path,
-        .cv-loading-logo circle {
-          stroke-dasharray: 1000;
-          stroke-dashoffset: 1000;
-          animation: cv-logo-draw 2.4s ease forwards;
-        }
+        @keyframes cv-logo-draw { 0% { stroke-dashoffset: 1000; opacity: 0.2; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+        .cv-loading-logo { width: 160px; height: 160px; }
+        .cv-loading-logo path, .cv-loading-logo circle { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: cv-logo-draw 2.4s ease forwards; }
       `}</style>
       {svg}
     </div>
