@@ -3,7 +3,6 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "@/lib/db";
 import DocumentVault from "@/components/documents/DocumentVault";
-import DocumentMergerSection from "@/components/documents/DocumentMergerSection";
 import Link from "next/link";
 
 export default async function DocumentsPage() {
@@ -11,11 +10,11 @@ export default async function DocumentsPage() {
   if (!session) redirect("/sign-in");
 
   const db = await getDb();
-  const [userDocuments, userCvs, userCoverLetters] = await Promise.all([
-    db.collection("documents").find({ userId: session.user.id }).sort({ createdAt: -1 }).toArray(),
-    db.collection("cvs").find({ userId: session.user.id }).sort({ updatedAt: -1 }).toArray(),
-    db.collection("cover_letters").find({ userId: session.user.id }).sort({ updatedAt: -1 }).toArray(),
-  ]);
+  const userDocuments = await db
+    .collection("documents")
+    .find({ userId: session.user.id })
+    .sort({ createdAt: -1 })
+    .toArray();
 
   const mappedDocuments = userDocuments.map((doc) => {
     const title = (doc.title || "").toLowerCase();
@@ -80,27 +79,6 @@ export default async function DocumentsPage() {
     };
   });
 
-  const mappedCvs = userCvs.map((cv) => ({
-    _id: cv._id.toString(),
-    personalInfo: {
-      fullName: cv.personalInfo?.fullName || "Untitled CV",
-      title: cv.personalInfo?.title || "",
-    },
-    templateId: cv.templateId || "modern",
-    updatedAt: cv.updatedAt || cv.createdAt || new Date().toISOString(),
-  }));
-
-  const mappedCoverLetters = userCoverLetters.map((cl) => ({
-    _id: cl._id.toString(),
-    title: cl.title || "Untitled Cover Letter",
-    templateId: cl.templateId || "modern",
-    recipient: {
-      companyName: cl.recipient?.companyName || "",
-      jobTitle: cl.recipient?.jobTitle || "",
-    },
-    updatedAt: cl.updatedAt || cl.createdAt || new Date().toISOString(),
-  }));
-
   return (
     <div className="dashboard-layout">
       <nav className="dashboard-nav">
@@ -116,13 +94,6 @@ export default async function DocumentsPage() {
       </nav>
       <main className="dashboard-content">
         <DocumentVault initialDocuments={mappedDocuments} />
-        <div style={{ marginTop: "2rem" }}>
-          <DocumentMergerSection
-            cvs={mappedCvs}
-            coverLetters={mappedCoverLetters}
-            documents={mappedDocuments}
-          />
-        </div>
       </main>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { UserDocument, DocCategory } from "@/lib/types";
 import LogoProgressOverlay from "@/components/LogoProgressOverlay";
 import {
@@ -24,7 +25,6 @@ import {
 
 interface Props {
   initialDocuments: UserDocument[];
-  onOpenMerger?: () => void;
 }
 
 const BUILTIN_CATEGORIES: { id: DocCategory; label: string; icon: React.FC<{ size?: number }> }[] = [
@@ -36,7 +36,7 @@ const BUILTIN_CATEGORIES: { id: DocCategory; label: string; icon: React.FC<{ siz
   { id: "University Certificate", label: "University Certificate", icon: IconBuilding },
 ];
 
-export default function DocumentVault({ initialDocuments, onOpenMerger }: Props) {
+export default function DocumentVault({ initialDocuments }: Props) {
   const [documents, setDocuments] = useState<UserDocument[]>(initialDocuments);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [page, setPage] = useState(1);
@@ -388,19 +388,20 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
         </div>
 
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-          {onOpenMerger && (
-            <button
-              className="btn-secondary"
-              onClick={onOpenMerger}
-              style={{
-                width: "auto",
-                padding: "0.65rem 1.25rem",
-                fontSize: "0.86rem",
-              }}
-            >
-              Merge PDF Studio
-            </button>
-          )}
+          <Link
+            href="/dashboard/documents/merge"
+            className="btn-secondary"
+            style={{
+              width: "auto",
+              padding: "0.65rem 1.25rem",
+              fontSize: "0.86rem",
+              textDecoration: "none",
+              display: "inline-flex",
+              alignItems: "center",
+            }}
+          >
+            Merge PDF Studio
+          </Link>
           <button
             className="btn-primary"
             onClick={() => openUploadModal()}
