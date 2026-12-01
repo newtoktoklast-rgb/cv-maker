@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Create polished, ATS-optimised CVs in minutes.",
     start_url: "/",
     display: "standalone",
-    background_color: "#030303",
-    theme_color: "#030303",
+    background_color: "#000000",
+    theme_color: "#000000",
     icons: [
       {
         src: "/icon-192.png",
