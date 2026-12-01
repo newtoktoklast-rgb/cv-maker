@@ -790,7 +790,7 @@ const showGroupHeading = false;
               </div>
             )}
 
-            <form onSubmit={handleUploadSubmit}>
+            <form onSubmit={handleUploadSubmit} noValidate>
               {/* Category Selector */}
               <div style={{ marginBottom: "1rem" }}>
                 <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.4rem" }}>
@@ -884,10 +884,9 @@ const showGroupHeading = false;
                 </label>
                 <input
                   type="file"
-                  accept="image/*,application/pdf"
+                  accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif"
                   multiple
                   onChange={(e) => setFiles(Array.from(e.target.files || []))}
-                  required
                   style={{
                     width: "100%",
                     padding: "0.65rem",
