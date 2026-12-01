@@ -81,16 +81,22 @@ export async function POST(req: NextRequest) {
     }
 
     const mimeType = file.type || "application/octet-stream";
-    const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
-    const isPdf = mimeType === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-    const isImage = allowedImageTypes.has(mimeType);
+    const fileNameLower = file.name.toLowerCase();
+    const isPdf =
+      mimeType === "application/pdf" ||
+      mimeType === "application/x-pdf" ||
+      mimeType.includes("pdf") ||
+      fileNameLower.endsWith(".pdf");
+    const isImage =
+      mimeType.startsWith("image/") ||
+      /\.(jpg|jpeg|png|webp|gif|heic|heif|bmp|tif|tiff)$/i.test(fileNameLower);
     if (!isPdf && !isImage) {
       return NextResponse.json(
-        { error: "Unsupported file type. Upload a PDF or image (JPEG, PNG, WebP, GIF)." },
+        { error: "Unsupported file type. Upload a PDF or image file." },
         { status: 400 }
       );
     }
-    const fileType = isImage ? "image" : "pdf";
+    const fileType = isPdf ? "pdf" : "image";
 
     const db = await getDb();
 

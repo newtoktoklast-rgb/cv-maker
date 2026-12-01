@@ -15,7 +15,7 @@ export default function LogoProgressOverlay({ open, label, percent }: Props) {
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 10000,
+        zIndex: 120000,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",

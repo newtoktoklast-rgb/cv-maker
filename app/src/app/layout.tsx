@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader, Outfit } from "next/font/google";
 import PwaRegister from "@/components/PwaRegister";
+import PwaInstallPrompt from "@/components/PwaInstallPrompt";
 import "./globals.css";
 
 const inter = Inter({
@@ -98,6 +99,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${newsreader.variable} ${outfit.variable}`}>
       <body>
         <PwaRegister />
+        <PwaInstallPrompt />
         {children}
       </body>
     </html>
