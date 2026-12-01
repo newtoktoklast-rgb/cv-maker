@@ -947,90 +947,45 @@ export default function DocumentMergerSection({ cvs, coverLetters, documents }: 
 
       {/* Individual Document Interactive Preview & Rotation Modal */}
       {previewSingleDoc && (
-        <div className="modal-backdrop" onClick={() => setPreviewSingleDoc(null)}>
+        <div className="modal-backdrop" onClick={() => setPreviewSingleDoc(null)} style={{ padding: "1rem" }}>
           <div
-            className="glass-card modal-container"
+            className="glass-card modal-container doc-preview-modal"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: 850, width: "92%", height: "88vh", padding: "1.5rem", display: "flex", flexDirection: "column" }}
+            style={{ width: "min(1100px, 96vw)", maxWidth: "96vw", height: "min(92vh, 900px)", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", flexWrap: "wrap", gap: "0.75rem" }}>
-              <div>
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: 0, color: "var(--text-primary)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap" }}>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: 0, color: "var(--text-primary)", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <IconFile size={17} /> {previewSingleDoc.title}
                 </h3>
-                <span style={{ fontSize: "0.8rem", color: "var(--text-tertiary)", overflowWrap: "anywhere", wordBreak: "break-word" }}>
-                  {previewSingleDoc.customCategory || previewSingleDoc.category} Store • {previewSingleDoc.fileName}
-                </span>
+                <p style={{ fontSize: "0.78rem", color: "var(--text-tertiary)", margin: "0.25rem 0 0", overflowWrap: "anywhere", wordBreak: "break-word" }}>
+                  {(previewSingleDoc.customCategory || previewSingleDoc.category || "Document")} • {previewSingleDoc.fileName}
+                </p>
               </div>
-
-              <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+              <div style={{ display: "flex", gap: "0.45rem", alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
                 {(() => {
                   const currentRot = docRotations[previewSingleDoc._id] !== undefined ? docRotations[previewSingleDoc._id] : (previewSingleDoc.rotation || 0);
                   return (
                     <>
-                      <span style={{ fontSize: "0.78rem", color: "var(--text-secondary)", background: "var(--bg-secondary)", border: "1px solid var(--border-default)", padding: "0.2rem 0.6rem", borderRadius: "var(--radius-pill)", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
-                        <IconRotate size={12} /> {currentRot}° Angle
-                      </span>
-                      <button
-                        type="button"
-                        className="btn-secondary"
-                        onClick={(e) => handleRotateDoc(e, previewSingleDoc._id, currentRot, -90)}
-                        style={{ padding: "0.35rem 0.75rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: "0.3rem" }}
-                      >
-                        <IconRotateCcw size={13} />
-                        <span>Rotate Left</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="btn-primary"
-                        onClick={(e) => handleRotateDoc(e, previewSingleDoc._id, currentRot, 90)}
-                        style={{ padding: "0.35rem 0.75rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: "0.3rem" }}
-                      >
-                        <IconRotateCw size={13} />
-                        <span>Rotate 90°</span>
-                      </button>
+                      <button type="button" className="btn-secondary" onClick={(e) => handleRotateDoc(e, previewSingleDoc._id, currentRot, -90)} style={{ padding: "0.35rem 0.7rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}><IconRotateCcw size={13} /> Rotate</button>
+                      <button type="button" className="btn-secondary" onClick={(e) => handleRotateDoc(e, previewSingleDoc._id, currentRot, 90)} style={{ padding: "0.35rem 0.7rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}><IconRotateCw size={13} /> Rotate</button>
                     </>
                   );
                 })()}
-                <button
-                  onClick={() => setPreviewSingleDoc(null)}
-                  style={{ background: "none", border: "none", color: "var(--text-tertiary)", fontSize: "1.6rem", cursor: "pointer", marginLeft: "0.5rem" }}
-                >
-                  ×
-                </button>
+                <a href={previewSingleDoc.fileUrl} target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: "0.35rem 0.7rem", fontSize: "0.8rem", textDecoration: "none", display: "inline-flex", alignItems: "center" }}>Open</a>
+                <a href={previewSingleDoc.fileUrl} download={previewSingleDoc.fileName || "document"} className="btn-secondary" style={{ padding: "0.35rem 0.7rem", fontSize: "0.8rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}><IconDownload size={13} /> Download</a>
+                <button onClick={() => setPreviewSingleDoc(null)} aria-label="Close preview" style={{ background: "none", border: "1px solid var(--border-default)", color: "var(--text-primary)", width: 34, height: 34, borderRadius: 8, fontSize: "1.2rem", cursor: "pointer", lineHeight: 1 }}>x</button>
               </div>
             </div>
-
-            <div style={{ flex: 1, background: "var(--bg-secondary)", borderRadius: "var(--radius-md)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem", border: "1px solid var(--border-default)" }}>
+            <div style={{ flex: 1, minHeight: 0, background: "rgba(255,255,255,0.03)", borderRadius: "var(--radius-md)", overflow: "auto", display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem", border: "1px solid var(--border-default)" }}>
               {(() => {
                 const currentRot = docRotations[previewSingleDoc._id] !== undefined ? docRotations[previewSingleDoc._id] : (previewSingleDoc.rotation || 0);
                 const isImage = previewSingleDoc.fileType === "image" || previewSingleDoc.fileName?.match(/\.(jpg|jpeg|png|webp|gif)$/i);
-
                 return isImage ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={previewSingleDoc.fileUrl}
-                    alt={previewSingleDoc.title}
-                    style={{
-                      maxWidth: "100%",
-                      maxHeight: "68vh",
-                      objectFit: "contain",
-                      transform: `rotate(${currentRot}deg)`,
-                      transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                    }}
-                  />
+                  <img src={previewSingleDoc.fileUrl} alt={previewSingleDoc.title} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", transform: `rotate(${currentRot}deg)`, transition: "transform 0.2s ease" }} />
                 ) : (
-                  <iframe
-                    src={previewSingleDoc.fileUrl}
-                    title={previewSingleDoc.title}
-                    style={{
-                      width: "100%",
-                      height: "70vh",
-                      border: "none",
-                      transform: `rotate(${currentRot}deg)`,
-                      transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                    }}
-                  />
+                  <iframe src={previewSingleDoc.fileUrl} title={previewSingleDoc.title} style={{ width: "100%", height: "100%", minHeight: "65vh", border: "none", background: "#fff" }} />
                 );
               })()}
             </div>

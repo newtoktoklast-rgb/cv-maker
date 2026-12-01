@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { UserDocument, DocCategory } from "@/lib/types";
 import LogoProgressOverlay from "@/components/LogoProgressOverlay";
 import {
@@ -51,11 +51,25 @@ export default function DocumentVault({ initialDocuments, onOpenMerger }: Props)
   const [newCatInput, setNewCatInput] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [previewDoc, setPreviewDoc] = useState<UserDocument | null>(null);
+  const [previewZoom, setPreviewZoom] = useState(1);
   const [editingDoc, setEditingDoc] = useState<UserDocument | null>(null);
   const [editTitle, setEditTitle] = useState("");
   const [editRotation, setEditRotation] = useState(0);
   const [editFile, setEditFile] = useState<File | null>(null);
   const [isUpdating, setIsUpdating] = useState(false);
+
+  useEffect(() => {
+    setPreviewZoom(1);
+  }, [previewDoc?._id]);
+
+  useEffect(() => {
+    if (!previewDoc) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewDoc(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewDoc]);
 
   // Extract unique custom categories from existing documents
   const existingCustomCats = Array.from(
@@ -920,80 +934,99 @@ const showGroupHeading = false;
 
       {/* Preview Modal */}
       {previewDoc && (
-        <div className="modal-backdrop" onClick={() => setPreviewDoc(null)}>
+        <div
+          className="modal-backdrop"
+          onClick={() => setPreviewDoc(null)}
+          style={{ padding: "1rem" }}
+        >
           <div
-            className="glass-card modal-container"
+            className="glass-card modal-container doc-preview-modal"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: 800, width: "90%", maxHeight: "90vh", padding: "1.5rem", display: "flex", flexDirection: "column" }}
+            style={{
+              width: "min(1200px, 96vw)",
+              maxWidth: "96vw",
+              height: "min(92vh, 900px)",
+              padding: "1rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: "0.75rem",
+            }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", flexWrap: "wrap", gap: "0.5rem" }}>
-              <div>
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: 0, color: "var(--text-primary)" }}>{previewDoc.title}</h3>
-                <span style={{ fontSize: "0.78rem", color: "var(--text-tertiary)", overflowWrap: "anywhere", wordBreak: "break-word" }}>
-                  {previewDoc.category === "Custom" ? previewDoc.customCategory : previewDoc.category} • {previewDoc.fileName}
-                </span>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap" }}>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: 0, color: "var(--text-primary)", overflowWrap: "anywhere" }}>{previewDoc.title}</h3>
+                <p style={{ fontSize: "0.78rem", color: "var(--text-tertiary)", margin: "0.25rem 0 0", overflowWrap: "anywhere", wordBreak: "break-word" }}>
+                  {(previewDoc.category === "Custom" ? previewDoc.customCategory : previewDoc.category) || "Document"} • {previewDoc.fileName} • {(previewDoc.fileSize / 1024).toFixed(1)} KB
+                </p>
               </div>
 
-              <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => handleRotate(previewDoc._id, previewDoc.rotation || 0, -90)}
-                  style={{ padding: "0.35rem 0.75rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
-                >
-                  <IconRotateCcw size={13} />
-                  <span>Rotate Left</span>
+              <div style={{ display: "flex", gap: "0.45rem", alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end" }}>
+                {previewDoc.fileType === "image" && (
+                  <>
+                    <button type="button" className="btn-secondary" onClick={() => setPreviewZoom((z) => Math.max(0.5, +(z - 0.25).toFixed(2)))} style={{ padding: "0.35rem 0.65rem", fontSize: "0.8rem" }} aria-label="Zoom out">-</button>
+                    <span style={{ fontSize: "0.78rem", color: "var(--text-secondary)", minWidth: 52, textAlign: "center" }}>{Math.round(previewZoom * 100)}%</span>
+                    <button type="button" className="btn-secondary" onClick={() => setPreviewZoom((z) => Math.min(3, +(z + 0.25).toFixed(2)))} style={{ padding: "0.35rem 0.65rem", fontSize: "0.8rem" }} aria-label="Zoom in">+</button>
+                    <button type="button" className="btn-secondary" onClick={() => setPreviewZoom(1)} style={{ padding: "0.35rem 0.65rem", fontSize: "0.8rem" }}>Reset</button>
+                  </>
+                )}
+                <button type="button" className="btn-secondary" onClick={() => handleRotate(previewDoc._id, previewDoc.rotation || 0, -90)} style={{ padding: "0.35rem 0.7rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
+                  <IconRotateCcw size={13} /> Rotate
                 </button>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => handleRotate(previewDoc._id, previewDoc.rotation || 0, 90)}
-                  style={{ padding: "0.35rem 0.75rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
-                >
-                  <IconRotateCw size={13} />
-                  <span>Rotate Right</span>
+                <button type="button" className="btn-secondary" onClick={() => handleRotate(previewDoc._id, previewDoc.rotation || 0, 90)} style={{ padding: "0.35rem 0.7rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
+                  <IconRotateCw size={13} /> Rotate
                 </button>
-                <button
-                  onClick={() => setPreviewDoc(null)}
-                  style={{ background: "none", border: "none", color: "var(--text-tertiary)", fontSize: "1.5rem", cursor: "pointer", marginLeft: "0.5rem" }}
-                >
-                  ×
+                <a href={previewDoc.fileUrl} target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: "0.35rem 0.7rem", fontSize: "0.8rem", textDecoration: "none", display: "inline-flex", alignItems: "center" }}>
+                  Open
+                </a>
+                <button type="button" className="btn-secondary" onClick={() => handleDownload(previewDoc)} style={{ padding: "0.35rem 0.7rem", fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
+                  <IconDownload size={13} /> Download
+                </button>
+                <button onClick={() => setPreviewDoc(null)} aria-label="Close preview" style={{ background: "none", border: "1px solid var(--border-default)", color: "var(--text-primary)", width: 34, height: 34, borderRadius: 8, fontSize: "1.2rem", cursor: "pointer", lineHeight: 1 }}>
+                  x
                 </button>
               </div>
             </div>
 
-            <div style={{ flex: 1, minHeight: 400, background: "var(--bg-secondary)", borderRadius: "var(--radius-md)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem", border: "1px solid var(--border-default)" }}>
+            <div
+              style={{
+                flex: 1,
+                minHeight: 0,
+                background: "rgba(255,255,255,0.03)",
+                borderRadius: "var(--radius-md)",
+                overflow: "auto",
+                display: "flex",
+                alignItems: previewDoc.fileType === "image" ? "center" : "stretch",
+                justifyContent: "center",
+                padding: previewDoc.fileType === "image" ? "1rem" : 0,
+                border: "1px solid var(--border-default)",
+              }}
+            >
               {previewDoc.fileType === "image" ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={previewDoc.fileUrl}
                   alt={previewDoc.title}
                   style={{
-                    maxWidth: "100%",
-                    maxHeight: "65vh",
+                    maxWidth: previewZoom === 1 ? "100%" : "none",
+                    maxHeight: previewZoom === 1 ? "100%" : "none",
                     objectFit: "contain",
-                    transform: `rotate(${previewDoc.rotation || 0}deg)`,
-                    transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                    transform: `rotate(${previewDoc.rotation || 0}deg) scale(${previewZoom})`,
+                    transformOrigin: "center center",
+                    transition: "transform 0.2s ease",
                   }}
                 />
               ) : (
                 <iframe
                   src={previewDoc.fileUrl}
                   title={previewDoc.title}
-                  style={{
-                    width: "100%",
-                    height: "70vh",
-                    border: "none",
-                    transform: `rotate(${previewDoc.rotation || 0}deg)`,
-                    transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                  }}
+                  style={{ width: "100%", height: "100%", minHeight: "65vh", border: "none", background: "#fff" }}
                 />
               )}
-
             </div>
           </div>
         </div>
       )}
+
       {editingDoc && (
         <div className="modal-backdrop" onClick={closeEditModal}>
           <div className="glass-card modal-container" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 440, padding: "1.5rem" }}>

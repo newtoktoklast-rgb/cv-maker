@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader, Outfit } from "next/font/google";
+import PwaRegister from "@/components/PwaRegister";
 import "./globals.css";
 
 const inter = Inter({
@@ -54,7 +55,12 @@ export const metadata: Metadata = {
   icons: {
     icon: "/cvmaker_white_line_logo.svg",
     shortcut: "/cvmaker_white_line_logo.svg",
-    apple: "/cvmaker_white_line_logo.svg",
+    apple: "/apple-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "CV Studio",
+    statusBarStyle: "black-translucent",
   },
   openGraph: {
     type: "website",
@@ -80,6 +86,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  themeColor: "#030303",
 };
 
 export default function RootLayout({
@@ -89,7 +96,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${newsreader.variable} ${outfit.variable}`}>
-      <body>{children}</body>
+      <body>
+        <PwaRegister />
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,0 +1,44 @@
+CV Maker - Production Readiness Assessment
+==========================================
+
+Status: CLOSE, BUT NOT FULLY PRODUCTION-READY YET
+
+READY / IN PLACE
+----------------
+- Build passes: `next build` exits 0.
+- Core security fixes: dashboard middleware covers `/dashboard/:path*`; auth route rate limiting; sensitive API rate limits; upload type/size validation; OTP no longer logged; basic security headers added.
+- Ops basics: `/api/health` returns status/timestamp; `.env.example` added; robots/sitemap/OG/twitter image routes; error/not-found pages.
+- Legal/UX basics: Privacy/Terms pages linked; filename overflow fixed; upload/download progress overlay added.
+
+BLOCKERS / STILL NEEDED BEFORE PRODUCTION
+-----------------------------------------
+1. Real prod config
+   - Set all required env vars/secrets in deployment (BETTER_AUTH_*, MONGODB_URI, Google OAuth, SMTP, Cloudinary, Gemini, MCP as needed).
+   - Verify Google OAuth redirect URI and SMTP sender/domain.
+
+2. Monitoring/alerting
+   - Wire real error monitoring (Sentry or equivalent).
+   - Add uptime checks on `/api/health`.
+   - Configure log/alert routing and define rollback owner/process.
+
+3. Rate limiting is in-memory
+   - Current limiter is per-instance only.
+   - For production/serverless, use a shared store (Redis/Upstash/Vercel KV), especially for auth, AI, upload, merge, MCP.
+
+4. Legal/compliance review
+   - Privacy/Terms are templates; need legal review.
+   - Add real company/contact details, data deletion/export process.
+   - Add cookie/analytics disclosure if applicable.
+   - Configure SMTP domain compliance (SPF/DKIM/DMARC).
+
+5. QA gaps
+   - Lint still has many pre-existing repo errors (`npm run lint` fails).
+   - No automated smoke/e2e tests.
+   - Need cross-browser/mobile QA, accessibility audit, and Lighthouse/Web Vitals on the deployed production build.
+
+6. CSP is pragmatic, not strict
+   - Current CSP allows `unsafe-inline`/`unsafe-eval`; tighten once compatible.
+
+7. Data/ops
+   - Confirm MongoDB backups/restore, least-privilege DB user.
+   - Confirm Cloudinary/orphan cleanup and secret rotation.
