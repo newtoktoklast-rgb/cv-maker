@@ -17,7 +17,7 @@ import TemplateSelector from "@/components/templates/TemplateSelector";
 import CVPreview from "@/components/CVPreview";
 import AtsScoreCard from "@/components/ats/AtsScoreCard";
 import ApiKeyModal from "@/components/ApiKeyModal";
-import { getStoredApiKey } from "@/lib/gemini-client";
+import { getStoredApiKey } from "@/lib/groq-client";
 import { captureHtmlToPdfBase64 } from "@/lib/pdfCapture";
 import {
   IconKey,
@@ -109,7 +109,7 @@ export default function CVBuilder({
     }
 
     setParsingPdf(true);
-    setPdfNotice({ text: "Gemini AI is analyzing your resume PDF and extracting structured data..." });
+    setPdfNotice({ text: "AI is analyzing your resume PDF and extracting structured data..." });
 
     try {
       const formPayload = new FormData();
@@ -178,7 +178,7 @@ export default function CVBuilder({
           })),
         }));
 
-        setPdfNotice({ text: `Successfully extracted resume from "${file.name}" with Gemini AI!` });
+        setPdfNotice({ text: `Successfully extracted resume from "${file.name}" with AI!` });
         setStep(0);
         setTimeout(() => setPdfNotice(null), 6000);
       }
@@ -513,11 +513,11 @@ export default function CVBuilder({
             className="btn-dummy-data"
             onClick={() => fileInputRef.current?.click()}
             disabled={parsingPdf}
-            title="Upload an existing resume PDF to auto-fill all form fields with Gemini AI"
+            title="Upload an existing resume PDF to auto-fill all form fields with AI"
             style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
           >
             {parsingPdf ? <span className="spinner" /> : <IconFile size={14} />}
-            {parsingPdf ? "Gemini Parsing PDF..." : "Auto-Fill from PDF"}
+            {parsingPdf ? "Parsing PDF..." : "Auto-Fill from PDF"}
           </button>
           <button
             type="button"
@@ -532,7 +532,7 @@ export default function CVBuilder({
             type="button"
             className="btn-clear-data"
             onClick={() => setApiKeyModalOpen(true)}
-            title="Configure Google Gemini API Key"
+            title="Configure Groq API Key"
             style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
           >
             <IconKey size={14} /> AI Key
@@ -639,7 +639,7 @@ export default function CVBuilder({
                       <IconSparkles size={18} />
                     </span>
                     <span>
-                      <strong>Have an existing CV?</strong> Upload your PDF to let Gemini AI extract your experience, or load sample data.
+                      <strong>Have an existing CV?</strong> Upload your PDF to let AI extract your experience, or load sample data.
                     </span>
                   </div>
                   <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getStoredApiKey, setStoredApiKey } from "@/lib/gemini-client";
+import { getStoredApiKey, setStoredApiKey } from "@/lib/groq-client";
 import { IconKey, IconX, IconCheck } from "@/components/Icons";
 
 interface Props {
@@ -25,7 +25,7 @@ export default function ApiKeyModal({ isOpen, onClose, onSaved }: Props) {
 
   const handleSave = () => {
     setStoredApiKey(key);
-    setSavedMsg("Gemini API Key saved in browser!");
+    setSavedMsg("Groq API key saved in browser!");
     if (onSaved) onSaved();
     setTimeout(() => {
       onClose();
@@ -84,7 +84,7 @@ export default function ApiKeyModal({ isOpen, onClose, onSaved }: Props) {
               <IconKey size={16} />
             </div>
             <h3 style={{ fontSize: "1.25rem", fontWeight: 700, letterSpacing: "-0.02em" }}>
-              Google Gemini API Settings
+              Groq API Settings
             </h3>
           </div>
           <button
@@ -106,15 +106,15 @@ export default function ApiKeyModal({ isOpen, onClose, onSaved }: Props) {
         </div>
 
         <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", lineHeight: 1.6, marginBottom: "1.25rem" }}>
-          Gemini 2.0 Flash powers direct PDF resume extraction and AI cover letter generation. Enter your API key below or set <code style={{ background: "var(--bg-secondary)", padding: "2px 6px", borderRadius: 4 }}>GEMINI_API_KEY</code> in your environment.
+          Groq powers PDF resume extraction, cover letter generation, and ATS scoring. Enter your API key below or set <code style={{ background: "var(--bg-secondary)", padding: "2px 6px", borderRadius: 4 }}>GROQ_API_KEY</code> in your environment.
         </p>
 
         <div className="form-group" style={{ marginBottom: "1.25rem" }}>
-          <label className="form-label">Gemini API Key</label>
+          <label className="form-label">Groq API Key</label>
           <input
             type="password"
             className="form-input"
-            placeholder="AIzaSy..."
+            placeholder="gsk_..."
             value={key}
             onChange={(e) => setKey(e.target.value)}
             autoFocus
@@ -123,12 +123,12 @@ export default function ApiKeyModal({ isOpen, onClose, onSaved }: Props) {
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
           <a
-            href="https://aistudio.google.com/app/apikey"
+            href="https://console.groq.com/keys"
             target="_blank"
             rel="noreferrer"
             style={{ fontSize: "0.82rem", color: "var(--text-link)", textDecoration: "none" }}
           >
-            Get a free API key at Google AI Studio ↗
+            Get an API key from Groq Console
           </a>
           {key && (
             <button

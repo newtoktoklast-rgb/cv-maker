@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import { parseResumePdfAI } from "@/lib/gemini";
+import { parseResumePdfAI } from "@/lib/groq";
 import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
@@ -42,11 +42,10 @@ export async function POST(req: NextRequest) {
 
     const parsedData = await parseResumePdfAI(pdfBase64, customApiKey);
     return NextResponse.json({ data: parsedData });
-  } catch (err: any) {
-    console.error("Gemini PDF Parsing Error:", err);
-    return NextResponse.json(
-      { error: "Failed to parse PDF resume with Gemini API." },
-      { status: 500 }
-    );
+  } catch (err: unknown) {
+    console.error("Groq PDF Parsing Error:", err);
+    const message =
+      err instanceof Error ? err.message : "Failed to parse PDF resume.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

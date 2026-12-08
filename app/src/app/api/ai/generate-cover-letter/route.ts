@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import { generateCoverLetterAI } from "@/lib/gemini";
+import { generateCoverLetterAI } from "@/lib/groq";
 import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
@@ -27,11 +27,10 @@ export async function POST(req: NextRequest) {
 
     const letterDetails = await generateCoverLetterAI(cv, target, customApiKey);
     return NextResponse.json({ letterDetails });
-  } catch (err: any) {
-    console.error("Gemini Cover Letter Error:", err);
-    return NextResponse.json(
-      { error: "Failed to generate cover letter with Gemini API." },
-      { status: 500 }
-    );
+  } catch (err: unknown) {
+    console.error("Groq Cover Letter Error:", err);
+    const message =
+      err instanceof Error ? err.message : "Failed to generate cover letter.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

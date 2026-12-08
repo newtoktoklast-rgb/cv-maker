@@ -13,7 +13,7 @@ READY / IN PLACE
 BLOCKERS / STILL NEEDED BEFORE PRODUCTION
 -----------------------------------------
 1. Real prod config
-   - Set all required env vars/secrets in deployment (BETTER_AUTH_*, MONGODB_URI, Google OAuth, SMTP, Cloudinary, Gemini, MCP as needed).
+   - Set all required env vars/secrets in deployment (BETTER_AUTH_*, MONGODB_URI, Google OAuth, SMTP, Cloudinary, Groq, MCP as needed).
    - Verify Google OAuth redirect URI and SMTP sender/domain.
 
 2. Monitoring/alerting

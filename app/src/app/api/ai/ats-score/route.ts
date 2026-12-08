@@ -27,11 +27,10 @@ export async function POST(req: NextRequest) {
 
     const analysis = await analyzeAtsAI(cv, jobDescription, customApiKey);
     return NextResponse.json({ analysis });
-  } catch (err: any) {
-    console.error("Gemini ATS Error:", err);
-    return NextResponse.json(
-      { error: "Failed to analyze CV against job description." },
-      { status: 500 }
-    );
+  } catch (err: unknown) {
+    console.error("Groq ATS Error:", err);
+    const message =
+      err instanceof Error ? err.message : "Failed to analyze CV against job description.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

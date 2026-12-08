@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getStoredApiKey } from "@/lib/gemini-client";
+import { getStoredApiKey } from "@/lib/groq-client";
 import { CVData } from "@/lib/types";
 
 interface AtsAnalysis {

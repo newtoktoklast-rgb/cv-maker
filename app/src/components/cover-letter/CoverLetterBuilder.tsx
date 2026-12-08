@@ -6,7 +6,7 @@ import { CVData, CoverLetterData, emptyCoverLetter, dummyCoverLetterData, dummyC
 import { generateCoverLetterFromCV } from "@/lib/cover-letter-generator";
 import CoverLetterPreview from "./CoverLetterPreview";
 import ApiKeyModal from "@/components/ApiKeyModal";
-import { getStoredApiKey } from "@/lib/gemini-client";
+import { getStoredApiKey } from "@/lib/groq-client";
 import { captureHtmlToPdfBase64 } from "@/lib/pdfCapture";
 import { IconKey, IconSave, IconSparkles, IconZap, IconCheck } from "@/components/Icons";
 
@@ -77,7 +77,7 @@ export default function CoverLetterBuilder({ initial, letterId, userCVs, initial
   const [apiKeyModalOpen, setApiKeyModalOpen] = useState(false);
   const [notification, setNotification] = useState("");
 
-  const handleGenerateWithGemini = async () => {
+  const handleGenerateWithAI = async () => {
     const chosen = selectedCvId === "dummy"
       ? dummyCVData
       : userCVs.find((c) => c._id === selectedCvId) || userCVs[0] || dummyCVData;
@@ -88,7 +88,7 @@ export default function CoverLetterBuilder({ initial, letterId, userCVs, initial
     }
 
     setGeneratingAI(true);
-    setNotification("Gemini AI is analyzing your CV and composing your letter...");
+    setNotification("AI is analyzing your CV and composing your letter...");
 
     try {
       const res = await fetch("/api/ai/generate-cover-letter", {
@@ -130,10 +130,10 @@ export default function CoverLetterBuilder({ initial, letterId, userCVs, initial
         letterDetails,
       }));
 
-      setNotification("Cover letter crafted with Gemini 2.0 Flash!");
+      setNotification("Cover letter crafted with AI!");
       setTimeout(() => setNotification(""), 5000);
     } catch (err: any) {
-      setNotification(err.message || "Gemini generation failed.");
+      setNotification(err.message || "AI generation failed.");
     } finally {
       setGeneratingAI(false);
     }
@@ -282,7 +282,7 @@ export default function CoverLetterBuilder({ initial, letterId, userCVs, initial
             type="button"
             className="btn-clear-data"
             onClick={() => setApiKeyModalOpen(true)}
-            title="Configure Google Gemini API Key"
+            title="Configure Groq API Key"
             style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
           >
             <IconKey size={14} /> AI Key
@@ -419,11 +419,11 @@ export default function CoverLetterBuilder({ initial, letterId, userCVs, initial
                       padding: "0.85rem 1.6rem",
                       minWidth: "220px",
                     }}
-                    onClick={handleGenerateWithGemini}
+                    onClick={handleGenerateWithAI}
                     disabled={generatingAI}
                   >
                     {generatingAI ? <span className="spinner" /> : <IconSparkles size={16} />}
-                    {generatingAI ? "Gemini AI Generating..." : "AI Generate with Gemini 2.0"}
+                    {generatingAI ? "Generating..." : "Generate with AI"}
                   </button>
                   <button
                     type="button"
